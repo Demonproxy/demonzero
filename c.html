@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DEMON</title>
+
+<!-- Orbitron font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: black url('/image/glitch.gif') no-repeat center center fixed;
+    background-size: cover;
+    color: #ff1a1a;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+  }
+
+  .container {
+    background: rgba(0, 0, 0, 0.75);
+    border: 2px solid #ff1a1a;
+    border-radius: 10px;
+    padding: 40px;
+    max-width: 700px;
+    box-shadow: 0 0 20px #ff1a1a;
+    z-index: 2;
+  }
+
+  h1 {
+    margin-top: 0;
+    font-size: 2rem;
+  }
+
+  p {
+    white-space: pre-wrap;
+    line-height: 1.5;
+    font-size: 1rem;
+    text-align: left;
+    margin-top: 20px;
+  }
+
+  .footer {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  .enter-btn {
+    margin-top: 20px;
+    background: #ff1a1a;
+    color: black;
+    border: none;
+    padding: 10px 25px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .enter-btn:hover {
+    background: #ff3333;
+    box-shadow: 0 0 15px #ff1a1a;
+  }
+
+  /* --- Top-right mod button --- */
+  .mod-wrapper {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+  }
+
+  .mod-btn {
+    width: 45px;
+    height: 45px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #ff1a1a;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mod-btn img {
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 0 8px #ff1a1a);
+    transition: 0.3s ease;
+  }
+
+  .mod-btn:hover {
+    background: #ff1a1a;
+    box-shadow: 0 0 20px #ff1a1a;
+  }
+
+  .mod-btn:hover img {
+    filter: drop-shadow(0 0 10px black) brightness(0);
+  }
+
+  .mod-box {
+    position: relative;
+    background: rgba(255, 0, 0, 0.15);
+    border: 2px solid #ff1a1a;
+    border-radius: 10px;
+    padding: 8px 16px;
+    color: #ff1a1a;
+    text-shadow: 0 0 10px #ff1a1a;
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .mod-wrapper:hover .mod-box {
+    opacity: 1;
+    transform: translateX(0);
+    background: rgba(255, 0, 0, 0.25);
+    box-shadow: 0 0 15px #ff1a1a;
+  }
+</style>
+</head>
+
+<body>
+  <!-- Top-right mods button -->
+  <div class="mod-wrapper">
+    <button class="mod-btn">
+      <img src="svg/about.svg" alt="About">
+    </button>
+    <div class="mod-box">PY, D^RKFR, AND LE LE ARE MODS</div>
+  </div>
+
+  <!-- Terms container -->
+  <div class="container" id="termsBox">
+    <h1>TERMS</h1>
+    <p>
+No racism, homophobia, transphobia, sexism, or any type of exclusion.  
+No spamming, posting malicious/bad files, or inappropriate stuff.  
+No doxxing or sharing anyone's personal information. no weird stuff, no slurs.  
+DO NOT IMPERSONATE ANYONE.  
+Break these and imma ban you from this (I can do that) and add your name on the right.  
+For chat, do not type outside the &lt;!-- --&gt; unless coding, and don’t code anything weird either.  
+AGAIN — DO NOT IMPERSONATE ANYONE.
+DO NOT GRIEF OR REMOVE CHAT FRAME.
+PY, D^RKFR, AND LE LE ARE MODS
+    </p>
+    <div class="footer">By clicking Enter you accept these rules. Violation = ban.</div>
+    <button class="enter-btn" id="enterBtn">ENTER</button>
+  </div>
+
+  <!-- Hidden iframe -->
+  <iframe id="mainFrame" src="https://syncfiddle.net/fiddle/-OchQB22G_n2GNn4vfv2"></iframe>
+
+  <script>
+    const btn = document.getElementById("enterBtn");
+    const frame = document.getElementById("mainFrame");
+    const termsBox = document.getElementById("termsBox");
+    const KEY = "demon_terms_accepted_v1";
+
+    // If user already accepted
+    try {
+      if (localStorage.getItem(KEY) === "1") {
+        frame.style.display = "block";
+        termsBox.style.display = "none";
+      }
+    } catch(e) {}
+
+    btn.addEventListener("click", () => {
+      try { localStorage.setItem(KEY, "1"); } catch(e) {}
+      termsBox.style.display = "none";
+      frame.style.display = "block";
+    });
+  </script>
+</body>
+</html>

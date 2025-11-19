@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, minimal-ui, shrink-to-fit=yes">
+  <title>Truffled - Search</title>
+  <link href="/css/search.css" rel="stylesheet" type="text/css" />
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" href="/png/logo.png">
+  <meta name="description" content="best ubg site">
+  <script src="/js/frame.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+  <script src="/js/ads.js"></script>
+</head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=WLTG1S4STB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'WLTG1S4STB');
+  </script>
+<body>
+  <div id="loadingbar"></div>
+  <div id="historyModal" onclick="if(event.target === this) hideHistory()">
+    <div id="historyContent">
+      <div id="historyHeader">
+        <h2>Browsing history</h2>
+        <div id="historyActions">
+          <button id="clearHistoryBtn" onclick="clearHistory()">Clear All</button>
+          <button id="closeHistoryBtn" onclick="hideHistory()">Close</button>
+        </div>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+  <div id="historyPasswordModal">
+    <div id="historyPasswordBox">
+      <h3>Enter password</h3>
+      <input id="historyPasswordInput" type="password" placeholder="password...">
+      <p id="historyPasswordMessage"></p>
+      <div class="passwordButtons">
+        <button id="historyPasswordConfirmBtn">Confirm</button>
+        <button id="historyPasswordCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div id="gooei">
+    <form id="uv-form">
+      <input id="teacher-snitching-engine" value="https://duckduckgo.com/?t=h_&q=" type="hidden"/> 
+      <input id="teacher-setup-dialogs-container-searchbar" type="text" placeholder="search anything..."/>
+    </form>
+  </div>
+  <iframe src="" id="iframeid" allowfullscreen></iframe>
+  <div id="footer">
+    <img class="logo" src="/png/logo.png" onclick="window.location.href='/'">
+    <input id="teacher-setup-dialogs-container" type="text" placeholder="search anything..."/>
+    <div class="right">
+      <img class="headericons" src="/png/back.svg" onclick="goback()" title="Back">
+      <img class="headericons" src="/png/forward.svg" onclick="rotatetozone()" title="Forward">
+      <img class="headericons" src="/png/refresh.svg" onclick="fn_reload()" title="Refresh">
+      <img class="headericons" src="/png/history.svg" onclick="showHistory()" title="History">
+      <img class="headericons" src="/png/code.svg" onclick="toggleEruda()" title="Inspect Element">
+    </div>
+  </div>
+  <script src="/active/uv.bundle.js" defer></script>
+  <script src="/active/uv.config.js" defer></script>
+  <script src="/js/history.js"></script>
+  <script>
+    const iframe = document.getElementById('iframeid');
+    const searchInputFooter = document.getElementById('teacher-setup-dialogs-container');
+    const searchBox = document.getElementById("gooei");
+    const searchInputBox = document.getElementById("teacher-setup-dialogs-container-searchbar");
+    let lastURL = '';
+    let isErudaLoaded = false;
+
+    function fn_reload() {
+      iframe.src = iframe.contentWindow.location.href;
+    }
+
+    function goback() {
+      iframe.contentWindow.history.back();
+    }
+
+    function rotatetozone() {
+      iframe.contentWindow.history.forward();
+    }
+
+    function toggleEruda() {
+      try {
+        const iframeWindow = iframe.contentWindow;
+        if (isErudaLoaded) {
+          iframeWindow.eruda.destroy();
+          isErudaLoaded = false;
+        } else {
+          const erudaScript = iframeWindow.document.createElement('script');
+          erudaScript.src = "https://cdn.jsdelivr.net/npm/eruda";
+          erudaScript.onload = () => {
+            iframeWindow.eruda.init({ tool: ['console','elements','network','resources','info'] });
+            iframeWindow.eruda.show();
+            isErudaLoaded = true;
+          };
+          iframeWindow.document.head.appendChild(erudaScript);
+        }
+      } catch {
+        alert("devtools can only load after its fully loaded.");
+      }
+    }
+    function checkIframeURL() {
+      try {
+        const currentURL = iframe.contentWindow.location.href;
+        if (currentURL !== lastURL) {
+          lastURL = currentURL;
+          const websitePath = currentURL.replace(window.location.origin, "").replace("/active/go/", "");
+          localStorage.setItem("decoded", websitePath);
+          const decodedValue = Ultraviolet.codec.xor.decode(websitePath);
+          searchInputFooter.value = decodedValue;
+          if (decodedValue !== "a`owt8bnalk") addToHistory(decodedValue);
+          monitorIframeProgress(iframe.contentWindow);
+          isErudaLoaded = false;
+        }
+      } catch {}
+    }
+    function monitorIframeProgress(iframeWindow) {
+      const loadingBar = document.getElementById("loadingbar");
+      loadingBar.style.width = "10%";
+      loadingBar.style.opacity = "1";
+      const onLoad = () => {
+        loadingBar.style.width = "100%";
+        setTimeout(() => {
+          loadingBar.style.opacity = "0";
+          loadingBar.style.width = "0";
+        }, 300);
+        iframeWindow.removeEventListener('load', onLoad);
+      };
+      iframeWindow.addEventListener('load', onLoad);
+    }
+    searchInputFooter.addEventListener('mousedown', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      searchInputBox.value = searchInputFooter.value;
+      searchBox.style.opacity = "1";
+      searchBox.style.visibility = "visible";
+      setTimeout(() => searchInputBox.focus(), 50);
+    });
+    searchInputBox.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        hideSearchBox();
+      }
+    });
+    document.addEventListener('click', function(event) {
+      if (!searchBox.contains(event.target) && event.target !== searchInputFooter) {
+        hideSearchBox();
+      }
+    });
+    function hideSearchBox() {
+      searchBox.style.opacity = "0";
+      searchBox.style.visibility = "hidden";
+    }
+    setInterval(checkIframeURL, 100);
+  </script>
+  <script>
+    const iframe = document.getElementById('iframeid');
+    const searchInputFooter = document.getElementById('teacher-setup-dialogs-container');
+    const searchBox = document.getElementById("gooei");
+    const searchInputBox = document.getElementById("teacher-setup-dialogs-container-searchbar");
+    let lastURL = '';
+    let isErudaLoaded = false;
+
+    function isUrl(val = "") {
+    return /^http(s?):\/\//.test(val) || (val.includes(".") && val.slice(0, 1) !== " ");
+    }
+
+    function loadNewPage(url) {
+    if (!url) return;
+    if (searchInputBox) searchInputBox.blur();
+    
+    const adultKeywords = [
+        "porn","pornography","xxx","adult","18+","21+","sex","sexual","nudes","nude",
+        "naked","topless","r34","rule34","bdsm","hentai","incest","milf","daddy","mommy",
+        "cum","ejaculate","masturbation","cock","pussy","dildo","vibrator","blowjob","anal"
+    ];
+    
+    const lowerUrl = url.toLowerCase();
+    if (adultKeywords.some(k => lowerUrl.includes(k))) {
+        alert("oh. your one of those people. 😑");
+        url = "/extra/reallydude.html";
+        if (iframe) iframe.src = url;
+        searchInputFooter.value = url;
+        searchInputBox.value = url;
+        return;
+    }
+
+    if (!isUrl(url)) url = "https://duckduckgo.com/?t=h_&q=" + encodeURIComponent(url);
+
+    iframe.src = url;
+    searchInputFooter.value = url;
+    searchInputBox.value = url;
+    }
+
+    searchInputFooter.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        loadNewPage(searchInputFooter.value.trim());
+    }
+    });
+
+    searchInputBox.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        loadNewPage(searchInputBox.value.trim());
+        hideSearchBox();
+    }
+    });
+
+    searchInputFooter.addEventListener('mousedown', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    searchInputBox.value = searchInputFooter.value;
+    searchBox.style.opacity = "1";
+    searchBox.style.visibility = "visible";
+    setTimeout(() => searchInputBox.focus(), 50);
+    });
+
+    document.addEventListener('click', e => {
+    if (!searchBox.contains(e.target) && e.target !== searchInputFooter) {
+        hideSearchBox();
+    }
+    });
+
+    function hideSearchBox() {
+    searchBox.style.opacity = "0";
+    searchBox.style.visibility = "hidden";
+    }
+
+    function fn_reload() { iframe.contentWindow.location.reload(); }
+    function goback() { iframe.contentWindow.history.back(); }
+    function rotatetozone() { iframe.contentWindow.history.forward(); }
+
+    function toggleEruda() {
+    try {
+        const iframeWindow = iframe.contentWindow;
+        if (isErudaLoaded) {
+        iframeWindow.eruda.destroy();
+        isErudaLoaded = false;
+        } else {
+        const erudaScript = iframeWindow.document.createElement('script');
+        erudaScript.src = "https://cdn.jsdelivr.net/npm/eruda";
+        erudaScript.onload = () => {
+            iframeWindow.eruda.init({ tool: ['console','elements','network','resources','info'] });
+            iframeWindow.eruda.show();
+            isErudaLoaded = true;
+        };
+        iframeWindow.document.head.appendChild(erudaScript);
+        }
+    } catch {
+        alert("devtools can only load after its fully loaded.");
+    }
+    }
+
+    setInterval(() => {
+    try {
+        const currentURL = iframe.contentWindow.location.href;
+        if (currentURL !== lastURL) {
+        lastURL = currentURL;
+        searchInputFooter.value = currentURL;
+        searchInputBox.value = currentURL;
+        }
+    } catch {}
+    }, 100);
+    </script>
+</body>
+</html>

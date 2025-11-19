@@ -1,0 +1,13 @@
+{
+  "cookies": {
+    "_ga": "GA1.1.755936493.1760392901",
+    "scrly_token": "NWMwMjM3YWM6MW1pZXNwaW5vc2FAc2VhdHRsZXNjaG9vbHMub3JnOnNlY3VybHlAc2VhdHRsZXNjaG9vbHMub3JnOnNvbng6LTpHcmFkZV8wNzpzZWNHcnA6MjAzMjowOjo6MToyOg==",
+    "scrly_log_1": "1",
+    "_ga_VJ65CLYL9R": "GS2.1.s1760460124$o2$g1$t1760461320$j60$l0$h0"
+  },
+  "local": {},
+  "session": {
+    "gg_entities": "{\"https://nextlink.shop/?scrlybrkr=5c0237ac\":{\"id\":45421625,\"entity\":{\"url\":\"https://nextlink.shop/?scrlybrkr=5c0237ac\",\"title\":\"DEMON\",\"viewings\":[{\"id\":1,\"start_time_ms\":1760460121821,\"end_time_ms\":1760460123347}],\"favicon_url\":\"https://nextlink.shop/image/logo.png\"}}}",
+    "gg_policy": "{\"features\":{\"contextualScreenshotsEnabled\":true,\"assetUseNativeScreenshots\":true,\"smartAlertsUseReducedPredictionTime\":false,\"smartAlertsForProxiesEnabled\":true,\"smartAlertsForProxiesLayer2Enabled\":true},\"flaggedTerms\":[],\"smartAlerts\":{\"blockedCategories\":null,\"triggers\":{\"blocks\":null,\"messages\":null},\"safetyNetEnabled\":false,\"proxyModelVersion\":\"\"},\"videoSettings\":{\"filteringEnabled\":false,\"blockComments\":false,\"blockSidebar\":false,\"blockLiveChat\":false},\"schedulingSettings\":{\"filterInSchoolOnly\":true,\"monitorInSchoolOnly\":true,\"inSchoolHours\":true,\"inSchoolConditionsEnabled\":false,\"inSchoolIPRanges\":true},\"privacySettings\":{\"showPrivacyBanner\":true}}"
+  }
+}

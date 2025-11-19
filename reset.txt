@@ -1,0 +1,18 @@
+<!--
+CHAT
+------------------------------
+top (top of chat)
+------------------------------
+
+
+
+
+
+
+Auto message: mods, go to https://(demon url)/reset.txt for this reset
+Auto message: chat reset
+------------------------------
+bottom (bottom of chat)
+------------------------------
+don't type under here
+-->

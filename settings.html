@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DEMON</title>
+  <link id="theme-stylesheet" rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://www.freeiconspng.com/thumbs/gaming-logo/cool-black-gaming-logo--bad-character-png-free-download-4.png" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3941775107829088"
+     crossorigin="anonymous"></script>
+  
+  <!-- Scripts -->
+  <script defer src="script.js"></script>
+  <script src="style.js"></script>
+  <link rel="stylesheet" href="card.css">
+  <script src="notification.js"></script>
+  <script src="engine.js"></script>
+
+  <!-- Ban check -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const bannedUsers = ["change"];
+      const username = localStorage.getItem("username");
+      if (username && bannedUsers.includes(username.toLowerCase())) {
+        window.location.href = "banned.html";
+      }
+    });
+  </script>
+
+  <!-- Theme loader -->
+  <script>
+    const savedTheme = localStorage.getItem("theme") || "style.css";
+    if (savedTheme !== "custom") {
+      document.getElementById("theme-stylesheet").href = savedTheme;
+    }
+  </script>
+</head>
+<style>
+  body {
+      overflow-y: auto;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+  /* Minimal override — only this line needed to push cards down */
+  main { padding-top: 300px !important; }
+
+  select {
+    background: #111;
+    color: #ff1a1a;
+    border: 1px solid #ff0000;
+    border-radius: 6px;
+    padding: 6px;
+    font-family: 'Orbitron', sans-serif;
+    box-shadow: 0 0 10px #ff0000;
+    overflow-y: auto;
+    width: 250px;
+  }
+
+  button:hover {
+    background: #660000;
+  }
+</style>
+
+<body>
+  <div id="page-loader"></div>
+
+  <header>
+    <button onclick="location.href='demon.html'">Back</button>
+    <button onclick="location.href='about.html'">About</button>
+    <div id="account-container" style="position: absolute; top: 20px; right: 20px; font-family: 'Orbitron', sans-serif;">
+      <div id="account-menu">
+        <div>
+          <label for="usernameField">Password: </label>
+          <input type="password" id="usernameField" />
+        </div>
+        
+        <div>
+          <label for="styleSelector">Select Theme:</label>
+          <select id="styleSelector">
+            <option value="style.css">DEMON</option>
+            <option value="stylered.css">Red</option>
+            <option value="styleblue.css">Blue</option>
+            <option value="stylegreen.css">Green</option>
+            <option value="stylepurple.css">Purple</option>
+            <option value="stylewhite.css">White</option>
+            <option value="styleblack.css">Black</option>
+            <option value="stylerainbow.css">Rainbow</option>
+            <option value="stylelele.css">le le built dis shi</option>
+            <option value="styleholloween.css">Halloween</option>
+            <option value="stylenone.css">None</option>
+          </select>
+        </div>
+
+        <button id="saveNameBtn">Save Password</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tab Cloak -->
+    <div class="card">
+      <h2>Tab Cloak (about:blank)</h2>
+      <p>Open the website inside an about:blank page to hide your activity.</p>
+      <button onclick="openInAboutBlank()">Activate Tab Cloak</button>
+    </div>
+
+    <!-- Clever Cloak -->
+    <div class="card">
+      <h2>Clever Cloak</h2>
+      <p>Change the tab's name and icon to mimic the Clever student portal.</p>
+      <button id="cleverCloakBtn">Apply Clever Cloak</button>
+      <button id="disableCleverCloakBtn">Disable Clever Cloak</button>
+    </div>
+
+    <div class="card">
+      <h2>Panic Key</h2>
+      <p>Press ` to go to clever (the key under esc)</p>
+    </div>
+
+    <div class="card">
+      <h2>Data</h2>
+      <button id="exportBtn">Export Data</button>
+      <input type="file" id="importFile" style="display:none" />
+      <button id="importBtn">Import Data</button>
+    </div>
+
+    <!-- 🔥 Search Engine Selector (scrollable dropdown) -->
+    <div class="card">
+      <h2>Select Search Engine</h2>
+      <select id="engineSelect" size="5">
+        <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+        <option value="https://search.brave.com/search?q=">Brave</option>
+        <option value="https://www.google.com/search?q=">Google</option>
+        <option value="https://www.bing.com/search?q=">Bing</option>
+        <option value="https://search.yahoo.com/search?p=">Yahoo</option>
+        <option value="https://yandex.com/search/?text=">Yandex</option>
+        <option value="https://www.baidu.com/s?wd=">Baidu</option>
+        <option value="https://search.naver.com/search.naver?query=">Naver</option>
+        <option value="https://www.ecosia.org/search?q=">Ecosia</option>
+        <option value="https://www.qwant.com/?q=">Qwant</option>
+        <option value="https://startpage.com/sp/search?q=">Startpage</option>
+        <option value="https://www.aol.com/search?q=">AOL Search</option>
+        <option value="https://www.ask.com/web?q=">Ask</option>
+        <option value="https://www.swisscows.com/web?query=">Swisscows</option>
+        <option value="https://www.searxng.org/search?q=">SearxNG</option>
+        <option value="https://www.searchencrypt.com/search?q=">Search Encrypt</option>
+        <option value="https://www.wolframalpha.com/input/?i=">Wolfram Alpha</option>
+        <option value="https://www.dogpile.com/search/web?q=">Dogpile</option>
+        <option value="https://www.webcrawler.com/SEARCH?q=">WebCrawler</option>
+        <option value="https://www.metacrawler.com/search?q=">MetaCrawler</option>
+        <option value="https://www.sogou.com/web?query=">Sogou</option>
+        <option value="https://www.so.com/s?q=">360 Search (Haosou)</option>
+        <option value="https://m.sm.cn/s?q=">SM Search</option>
+        <option value="https://www.shenma.cn/s?wd=">Shenma</option>
+        <option value="https://yippy.com/search?q=">Yippy</option>
+        <option value="https://www.fireball.de/?q=">Fireball</option>
+        <option value="https://www.excite.com/search.gw?search=">Excite</option>
+        <option value="https://www.info.com/search?q=">Info.com</option>
+        <option value="https://www.gigablast.com/search?q=">Gigablast</option>
+        <option value="https://archive.org/search.php?query=">Internet Archive</option>
+        <option value="https://www.mojeek.com/search?q=">Mojeek</option>
+        <option value="https://yacy.net/search.html?q=">YaCy</option>
+        <option value="https://www.etools.ch/cgi-bin/search.pl?l=en&q=">eTools.ch</option>
+        <option value="https://search.disconnect.me/searchTerms/search?q=">Disconnect Search</option>
+        <option value="https://www.peekier.com/#!q=">Peekier</option>
+        <option value="https://www.izito.com/ws?q=">iZito</option>
+        <option value="https://www.goo.ne.jp/?MT=">Goo (Japan)</option>
+        <option value="https://www.naver.jp/search.naver?query=">Naver Japan</option>
+        <option value="https://www.biglobe.ne.jp/search?q=">Biglobe</option>
+        <option value="https://www.baidu.jp/s?wd=">Baidu Japan</option>
+        <option value="https://www.symbaloo.com/search?q=">Symbaloo</option>
+        <option value="https://www.boardreader.com/search?q=">BoardReader</option>
+        <option value="https://www.oscobo.com/search?q=">Oscobo</option>
+        <option value="https://www.lukol.com/?q=">Lukol</option>
+        <option value="https://www.private.sh/search?q=">Private.sh</option>
+        <option value="https://www.infotiger.com/search?q=">InfoTiger</option>
+        <option value="https://www.izosearch.com/search?q=">IZO Search</option>
+        <option value="https://www.exalead.com/search/?q=">Exalead</option>
+        <option value="https://www.alltheinternet.com/?q=">AllTheInternet</option>
+        <option value="https://www.searchalot.com/web?q=">Searchalot</option>
+      </select>
+      <br><br>
+      <p id="saveMessage" style="color: #ff1a1a; font-family: Orbitron;"></p>
+      <button onclick="saveEngine()">Save</button>
+      
+    </div>
+  </main>
+
+
+
+
+<script>
+function saveEngine() {
+  const selected = document.getElementById('engineSelect').value;
+  localStorage.setItem('searchEngine', selected);
+
+  const message = document.getElementById('saveMessage');
+  message.textContent = 'Search engine saved!';
+
+  // Clear message after 3 seconds
+  setTimeout(() => {
+    message.textContent = '';
+  }, 3000);
+}
+
+// Export cookies and storage
+function exportData() {
+    const cookies = document.cookie.split("; ").reduce((acc, cur) => {
+        const [name, ...rest] = cur.split("=");
+        acc[name] = rest.join("=");
+        return acc;
+    }, {});
+
+    const local = { ...localStorage };
+    const session = { ...sessionStorage };
+
+    return JSON.stringify({ cookies, local, session }, null, 2);
+}
+
+// Import cookies and storage
+function importData(data) {
+    const parsed = typeof data === "string" ? JSON.parse(data) : data;
+
+    if (parsed.cookies) {
+        for (const [name, value] of Object.entries(parsed.cookies)) {
+            document.cookie = `${name}=${value}; path=/;`;
+        }
+    }
+
+    if (parsed.local) {
+        for (const [key, value] of Object.entries(parsed.local)) {
+            localStorage.setItem(key, value);
+        }
+    }
+
+    if (parsed.session) {
+        for (const [key, value] of Object.entries(parsed.session)) {
+            sessionStorage.setItem(key, value);
+        }
+    }
+
+    alert("ur data is good");
+}
+
+// Button actions
+document.getElementById("exportBtn").addEventListener("click", () => {
+    const data = exportData();
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "demon-data.json";
+    a.click();
+    URL.revokeObjectURL(url);
+});
+
+document.getElementById("importBtn").addEventListener("click", () => {
+    document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => importData(event.target.result);
+    reader.readAsText(file);
+});
+</script>
+
+  <!-- Utility scripts -->
+  <script>
+    function openInAboutBlank() {
+      const newWindow = window.open("about:blank", "_blank");
+      const iframe = newWindow.document.createElement("iframe");
+      iframe.src = 'index.html';
+      iframe.style.border = "none";
+      iframe.style.width = "100vw";
+      iframe.style.height = "100vh";
+      newWindow.document.body.style.margin = "0";
+      newWindow.document.body.appendChild(iframe);
+    }
+  </script>
+</body>
+</html>

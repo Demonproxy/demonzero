@@ -1,0 +1,81 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEMON</title>
+  
+    <!-- Link to external CSS -->
+  <link id="theme-stylesheet" rel="stylesheet" href="style.css" />
+
+  <!-- Fonts and Favicon -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://www.freeiconspng.com/thumbs/gaming-logo/cool-black-gaming-logo--bad-character-png-free-download-4.png" />
+
+  <script defer src="script.js"></script>
+<script>
+  if (localStorage.getItem("cleverCloak") === "true") {
+  // Clever Cloak is ON — do your stuff here
+  document.title = "Clever | Portal";
+        const favicon = document.querySelector("link[rel='icon']");
+        if (favicon) {
+          favicon.href = "https://pbs.twimg.com/profile_images/1676663837423194112/yw0xwYoT_400x400.jpg";
+        }
+      }
+</script>
+  <script>
+    const savedTheme = localStorage.getItem("theme") || "style.css";
+    if (savedTheme !== "custom") {
+      document.getElementById("theme-stylesheet").href = savedTheme;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const bannedUsers = ["change"]; // Add more usernames here
+      const username = localStorage.getItem("username");
+
+      if (username && bannedUsers.includes(username.toLowerCase())) {
+        window.location.href = "banned.html";
+      }
+    });
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: black;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Orbitron', sans-serif;
+      color: red;
+    }
+
+    .loader-gif {
+      width: 400px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    .loading-text {
+      font-size: 4em;
+      text-shadow: 0 0 10px red, 0 0 20px red, 0 0 30px red;
+    }
+    
+    .lol-text {
+      font-size: 2em;
+      text-shadow: 0 0 10px red, 0 0 20px red, 0 0 30px red;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-text">YOU ARE BANNED</div>
+
+</body>
+</html>

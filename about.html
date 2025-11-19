@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  const savedTheme = localStorage.getItem("theme") || "style.css";
+  if (savedTheme !== "custom") {
+    document.getElementById("theme-stylesheet").href = savedTheme;
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    const bannedUsers = ["change",]; // Add more usernames here
+    const username = localStorage.getItem("username");
+
+    if (username && bannedUsers.includes(username.toLowerCase())) {
+      window.location.href = "banned.html";
+    }
+  });
+</script>
+<script>
+  if (localStorage.getItem("cleverCloak") === "true") {
+  // Clever Cloak is ON — do your stuff here
+  document.title = "Clever | Portal";
+        const favicon = document.querySelector("link[rel='icon']");
+        if (favicon) {
+          favicon.href = "https://pbs.twimg.com/profile_images/1676663837423194112/yw0xwYoT_400x400.jpg";
+        }
+      }
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DEMON</title>
+  <link id="theme-stylesheet" rel="stylesheet" href="style.css" />
+<script>
+  const savedTheme = localStorage.getItem("theme") || "style.css";
+  if (savedTheme !== "custom") {
+    document.getElementById("theme-stylesheet").href = savedTheme;
+  }
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://www.freeiconspng.com/thumbs/gaming-logo/cool-black-gaming-logo--bad-character-png-free-download-4.png" />
+  <script defer src="script.js"></script>
+  <script src="script.js" defer></script>
+  <button onclick="location.href='settings.html'">Back</button>
+  
+  <style>
+    /* Body and background */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      position: relative;
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+    /* Main container */
+    main {
+      min-height: 100vh; /* at least viewport height, grows if needed */
+      padding: 40px 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start; /* normal stacking, not vertical center */
+    }
+    /* Glowing red, preformatted text */
+    .glow-text {
+      color: red;
+      text-shadow: 0 0 10px red, 0 0 20px red;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2em;
+      text-align: left; /* preserve indentation */
+      max-width: 800px;
+      margin: 0 auto;
+      white-space: pre-wrap; /* preserve spaces, tabs, and line breaks */
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="site-title">ABOUT</h1>
+    <p class="glow-text">
+DEMON is not a website built by a company or anything like that,
+it was a one person job by me, demon.
+I built this site from scratch,
+although these images, ports, and backgrounds are not mine. 
+email Demonproxy@outlook.com if you want me to add or change anything.
+I built this for educational purpuses,
+the usage of this website is out of my control.
+Passwords, in the settings page are used to get more stuff on the site.
+    </p>
+
+    <h1 id="site-title">DISCAIMER</h1>
+    <p class="glow-text">
+this website is an educational site that shows users how proxies and online browsers work.
+this site should be used for testing the code and power of this site.
+anything this site is used for is out of my control,
+I AM NOT RESPONSIBLE FOR ANYTHING THIS SITE IS USED FOR
+    </p>
+    
+    <h1 id="site-title">GAMES DISCAIMER</h1>
+    <p class="glow-text">
+THESE ARE NOT MY PORTS, go to settings, about, credits to see more.
+bog ported the hollow knight, huge thanks the bog.
+Email me, join discord, or fill out this form if you want me to add, remove or rearrange stuff.  
+If there are any bugs, please report them to me.
+keep in mind i can only do so much, 
+so if your request does not show up its because i haven't added it yet, 
+or i can't. if you want to know, email demonproxy@outlook.com
+Please note that if you have any copyright concerns or questions regarding content on this site, we encourage you to contact us directly before taking any further action. We are committed to resolving any issues promptly and transparently. Please do not attempt to remove or report content without contacting us first.
+    </p>
+    <h1 id="site-title">CONTACT</h1>
+    <p class="glow-text">
+join discord or email me personally at demonproxy@outlook.com
+    </p>
+    <h1 id="site-title">CREDITS</h1>
+    <p class="glow-text">
+thank you breadbb, bog, and Ultimate Game Stash for these ports. gn-math.dev and truffled.lol.
+bog ported the hollow knight, huge thanks to bog.
+the background links are:
+https://mir-s3-cdn-cf.behance.net/project_modules/source/d6552119730059.563339f76cc0b.gif
+https://media2.giphy.com/media/pOhqA8rf4IwuDoM0QI/giphy.gif
+https://www.textures4photoshop.com/tex/thumbs/matrix-code-animation-gif-free-animated-background-716.gif
+https://media.tenor.com/BN_TOsFHUtYAAAAC/flitter-purple.gif
+https://i.gifer.com/iLx.gif
+https://i.pinimg.com/originals/c6/77/10/c67710e6738bd447322441c207edc0b3.gif
+    </p>
+  </main>
+</body>
+</html>

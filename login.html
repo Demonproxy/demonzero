@@ -1,0 +1,94 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEMON</title>
+
+  <!-- Fonts and Favicon -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://www.freeiconspng.com/thumbs/gaming-logo/cool-black-gaming-logo--bad-character-png-free-download-4.png" />
+
+  <!-- Clever Cloak -->
+  <script>
+    if (localStorage.getItem("cleverCloak") === "true") {
+      document.title = "Clever | Portal";
+      const favicon = document.querySelector("link[rel='icon']");
+      if (favicon) {
+        favicon.href = "https://pbs.twimg.com/profile_images/1676663837423194112/yw0xwYoT_400x400.jpg";
+      }
+    }
+  </script>
+
+  <!-- Ban Check -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const bannedUsers = ["change"];
+      const username = localStorage.getItem("username");
+
+      if (username && bannedUsers.includes(username.toLowerCase())) {
+        window.location.href = "banned.html";
+      }
+    });
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: black;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Orbitron', sans-serif;
+      color: red;
+    }
+
+    .loader-gif {
+      width: 400px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    .loading-text {
+      font-size: 3em;
+      text-shadow: 0 0 10px red, 0 0 20px red, 0 0 30px red;
+    }
+
+    .lol-text {
+      font-size: 1em;
+      text-shadow: 0 0 10px red, 0 0 20px red, 0 0 30px red;
+    }
+  </style>
+</head>
+<body>
+
+  <img
+    src="https://cdn.dribbble.com/userupload/24024992/file/original-4097a5fd68fd50b37b329e5c733834b9.gif"
+    alt="Loading..."
+    class="loader-gif"
+  >
+  <div class="loading-text">Loading</div>
+
+  <script>
+    // Auto-fill credentials into localStorage
+    localStorage.setItem("username", "demonuser");
+    localStorage.setItem("password", "demonuser"); // Note: This is not secure. Use only for demo/testing.
+
+    // Simulate loading and redirect
+    const delay = Math.random() * (6000 - 3000) + 500; // Between 500ms and 6000ms
+
+    setTimeout(() => {
+      window.location.href = "demon.html";
+    }, delay);
+  </script>
+
+</body>
+</html>

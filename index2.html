@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- === All original meta tags (kept) === -->
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEMON</title>
+  <meta name="description" content="Welcome to DEMON"/>
+  <meta name="keywords" content="DEMON, demon, Demon, demonzero, DEMONzero, demon zero, DEMON zero, demon search, demon browser, demon uv, demon online, demon portal, demon hub, demon network, demon interface"/>
+  <meta name="author" content="Demon"/>
+  <meta name="publisher" content="Demon"/>
+  <meta name="language" content="en"/>
+  <meta http-equiv="Content-Language" content="en"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="theme-color" content="#8B0000"/>
+  <meta name="msapplication-TileColor" content="#8B0000"/>
+  <meta name="msapplication-TileImage" content="/image/logo.png"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="DEMON"/>
+  <meta property="og:description" content="Welcome to DEMON"/>
+  <meta property="og:url" content="https://demonzero.space"/>
+  <meta property="og:site_name" content="DEMON"/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:image" content="/image/logo.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="512"/>
+  <meta property="og:image:height" content="512"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="DEMON"/>
+  <meta name="twitter:description" content="Welcome to DEMON"/>
+  <meta name="twitter:image" content="/image/logo.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/image/logo.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/image/logo.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="/image/logo.png"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&family=Inter:wght@300;600&display=swap" rel="stylesheet"/>
+  <meta name="msapplication-config" content="/browserconfig.xml"/>
+  <meta name="color-scheme" content="dark light"/>
+  <meta name="referrer" content="no-referrer-when-downgrade"/>
+  <meta name="viewport-fit" content="cover"/>
+  <meta name="theme" content="dark"/>
+  <meta name="generator" content="DEMON Engine"/>
+  <meta name="rating" content="general"/>
+  <meta name="HandheldFriendly" content="true"/>
+  <meta name="apple-mobile-web-app-title" content="DEMON"/>
+  <!-- Google stuff -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1L129B4T5F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-1L129B4T5F');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3941775107829088" crossorigin="anonymous"></script>
+
+  <style>
+    /* Global - enforce no scrolling */
+    * { box-sizing: border-box; margin:0; padding:0; }
+    html,body { height:100%; width:100%; overflow:auto; font-family:Inter, "Orbitron", "Share Tech Mono", system-ui, sans-serif; -webkit-font-smoothing:antialiased; background:#000; color:#00faff; }
+
+    /* Loading screen (original look) */
+    .center-content {
+      position:fixed; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px; background:black; z-index:1000; color:red; text-align:center;
+    }
+    .loader-gif { width:350px; height:auto; }
+    .loading-text { font-size:3em; text-shadow: 0 0 10px red, 0 0 30px red; font-family: "Orbitron", sans-serif; }
+
+    /* Fullpage iframe for view.html */
+    iframe.fullpage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      z-index: 99999;
+      pointer-events: auto;
+      background: white;
+    }
+
+    /* Learn Hub anchored to bottom (doesn't cause scroll) */
+    .learn-hub {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 28vh; /* hub sits at bottom of viewport */
+      max-height: 28vh;
+      min-height: 220px;
+      padding: 12px 18px;
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 12px;
+      align-items:stretch;
+      z-index: 10; /* sits under the fullpage iframe after load */
+    }
+
+    .hub-card {
+      width: 94vw;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(10,10,10,0.98), rgba(5,5,5,0.98));
+      border-radius: 12px;
+      border: 1px solid rgba(139,0,0,0.25);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 0 30px rgba(0,229,255,0.02);
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:12px;
+      padding:12px;
+      height:100%;
+      overflow:hidden; /* ensure hub won't trigger page scroll */
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:10px;
+      padding:10px;
+      border:1px solid rgba(255,46,46,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      overflow:hidden;
+    }
+    .num { min-width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:rgba(255,46,46,0.06); color: #ff2e2e; font-weight:700; }
+
+    /* Editor area */
+    .editor {
+      background:#050505; border-radius:10px; padding:8px; display:flex; flex-direction:column; border:1px solid rgba(255,46,46,0.04); height:100%;
+    }
+    .tabs { display:flex; gap:8px; margin-bottom:8px; }
+    .tab { padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.01); color:#9aa3a8; cursor:pointer; font-size:12px; }
+    .tab.active { background:linear-gradient(90deg, rgba(0,229,255,0.03), rgba(255,46,46,0.03)); color:#00faff; border:1px solid rgba(0,229,255,0.04); }
+    textarea.code { width:100%; height: calc(100% - 86px); resize:none; background:#070707; color:#bff9ff; border-radius:8px; padding:8px; font-family:monospace; font-size:12px; border:1px solid rgba(0,229,255,0.03); }
+    .controls { display:flex; gap:8px; align-items:center; margin-top:8px; }
+
+    .run-btn { background:linear-gradient(90deg,#ff2e2e,#ff6b6b); padding:8px 10px; border-radius:8px; border:none; color:white; font-weight:700; cursor:pointer; font-size:13px; }
+    .reset-btn { background:transparent; border:1px solid rgba(255,46,46,0.06); padding:6px 8px; border-radius:8px; color:#ff2e2e; cursor:pointer; font-size:13px; }
+
+    /* live frame inside the hub (small preview) */
+    .live-frame { margin-top:8px; border-radius:6px; border:1px solid rgba(0,229,255,0.03); width:100%; height:100px; background:white; overflow:hidden; }
+
+    /* small-screen adjustments */
+    @media (max-width:1000px) {
+      .learn-hub { height: 36vh; }
+      .hub-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height:100%; }
+      .live-frame { height:120px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading screen (original) -->
+  <div class="center-content" id="loading">
+    <img src="/image/loading.gif" alt="Loading..." class="loader-gif"/>
+    <div class="loading-text">Loading</div>
+  </div>
+
+  <!-- Learn hub anchored to bottom (keeps DOM contents but won't cause scroll) -->
+  <div class="learn-hub" id="learnHub" aria-hidden="false">
+    <div class="hub-card" role="application" aria-label="DEMON Learn Hub">
+      <!-- Sidebar -->
+      <aside class="sidebar" style="width:360px">
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#ff2e2e,#8b0000);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-family:Orbitron">D</div>
+          <div>
+            <div style="font-family:Orbitron;color:#ff2e2e;font-size:14px">DEMON Learn Hub</div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;font-weight:700;color:#00faff;font-size:13px">Curriculum</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;overflow:hidden">
+          <div style="display:flex;gap:8px;align-items:center"><div class="num">1</div><div><b style="color:#00faff">Intro to Web</b><div style="font-size:11px;color:#9aa3a8">HTML, CSS, JS overview</div></div></div>
+          <div style="display:flex;gap:8px;align-items:center"><div class="num">2</div><div><b style="color:#00faff">HTML</b><div style="font-size:11px;color:#9aa3a8">Structure & semantics</div></div></div>
+          <div style="display:flex;gap:8px;align-items:center"><div class="num">3</div><div><b style="color:#00faff">CSS</b><div style="font-size:11px;color:#9aa3a8">Styling & layout</div></div></div>
+          <div style="display:flex;gap:8px;align-items:center"><div class="num">4</div><div><b style="color:#00faff">JS</b><div style="font-size:11px;color:#9aa3a8">DOM & events</div></div></div>
+          <div style="display:flex;gap:8px;align-items:center"><div class="num">5</div><div><b style="color:#00faff">Project</b><div style="font-size:11px;color:#9aa3a8">Mini To-Do</div></div></div>
+        </div>
+
+        <div style="margin-top:auto;display:flex;gap:8px;align-items:center">
+          <button class="reset-btn" id="resetProgress">Reset</button>
+          <button class="reset-btn" id="resourcesBtn">Resources</button>
+        </div>
+      </aside>
+
+      <!-- Editor & preview -->
+      <section class="editor" aria-label="Code editor">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div style="font-family:Orbitron;color:#ff2e2e">Lesson: Intro to Web</div>
+          <div style="font-size:12px;color:#9aa3a8">Live practice — small preview</div>
+        </div>
+
+        <div class="tabs" role="tablist" style="margin-top:8px">
+          <div class="tab active" data-tab="html">HTML</div>
+          <div class="tab" data-tab="css">CSS</div>
+          <div class="tab" data-tab="js">JS</div>
+        </div>
+
+        <textarea id="codeEditor" class="code" spellcheck="false" aria-label="Code editor"></textarea>
+
+        <div class="controls">
+          <button class="run-btn" id="runBtn">Run ▶</button>
+          <button class="reset-btn" id="loadExample">Load Example</button>
+          <div style="flex:1"></div>
+          <button class="reset-btn" id="downloadBtn">Download</button>
+        </div>
+
+        <div class="live-frame" id="liveWrap" aria-live="polite">
+          <iframe id="liveFrame" style="width:100%;height:100%;border:0;background:white"></iframe>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    /* Panic key: Backquote (original behavior) */
+    document.addEventListener("keydown", function(event) {
+      if (event.code === "Backquote") {
+        window.location.href = "view.html";
+      }
+    });
+
+    /* beforeunload protection (original) */
+    window.addEventListener("beforeunload", (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    });
+
+    /* Lessons & editor code (keeps interactive teaching content intact) */
+    const lessons = {
+      intro: {
+        title: "Intro to Web",
+        desc: "What HTML, CSS, and JavaScript are and how they work together.",
+        points: [
+          "HTML defines the structure (headings, text, links).",
+          "CSS controls appearance (colors, layout, spacing).",
+          "JavaScript adds behavior (actions, response to events)."
+        ],
+        code: {
+          html: "<!doctype html>\n<html>\n  <head>\n    <meta charset='utf-8'>\n    <title>Hello DEMON</title>\n  </head>\n  <body>\n    <h1 id='greet'>Hello, DEMON!</h1>\n    <button id='btn'>Click me</button>\n  </body>\n</html>",
+          css: "body{font-family:Inter, sans-serif;padding:18px;background:#f7f7f7}\nh1{color:#ff2e2e}\nbutton{padding:8px 12px;border-radius:6px;border:none;background:#00e5ff}",
+          js: "document.getElementById('btn').addEventListener('click', ()=> alert('Hello, DEMON!'))"
+        }
+      }
+      // Additional lessons exist in previous versions — keep adding as needed
+    };
+
+    let current = 'intro';
+    let currentTab = 'html';
+    const editor = document.getElementById('codeEditor');
+    const liveFrame = document.getElementById('liveFrame');
+    const tabEls = Array.from(document.querySelectorAll('.tab'));
+
+    function setTab(tab) {
+      // save previous
+      if(lessons[current].code) lessons[current].code[currentTab] = editor.value;
+      currentTab = tab;
+      editor.value = lessons[current].code[currentTab] || '';
+      tabEls.forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    }
+
+    function runPreview(){
+      if(!lessons[current].code) lessons[current].code = {html:'',css:'',js:''};
+      lessons[current].code[currentTab] = editor.value;
+      const state = lessons[current].code;
+      let html = state.html || "<!doctype html><html><body></body></html>";
+      if(!/<!doctype html/i.test(html) && !/<html/i.test(html)) {
+        html = `<!doctype html><html><head><meta charset="utf-8"></head><body>${html}</body></html>`;
+      }
+      html = html.replace(/<\/head>/i, `<style>${state.css || ''}</style></head>`);
+      html = html.replace(/<\/body>/i, `<script>${state.js || ''}<\/script></body>`);
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      liveFrame.src = url;
+      setTimeout(()=>{ try{ URL.revokeObjectURL(url) }catch(e){} }, 30000);
+    }
+
+    // tabs
+    tabEls.forEach(t=>{
+      t.addEventListener('click', ()=>{
+        // save current and switch
+        if(lessons[current].code) lessons[current].code[currentTab] = editor.value;
+        setTab(t.dataset.tab);
+      });
+    });
+
+    document.getElementById('runBtn').addEventListener('click', runPreview);
+    document.getElementById('loadExample').addEventListener('click', ()=>{
+      const L = lessons[current];
+      editor.value = L.code[currentTab] || L.code.html || '';
+    });
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const code = lessons[current].code || {html:editor.value, css:'', js:''};
+      const full = `${code.html}\n<style>${code.css}</style>\n<script>${code.js}<\/script>`;
+      const blob = new Blob([full], {type:'text/html'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (current + '-sample.html');
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 30000);
+    });
+
+    // resources and reset
+    document.getElementById('resourcesBtn').addEventListener('click', ()=>{
+      const win = window.open('', '_blank', 'noopener');
+      const html = `
+        <html><head><title>DEMON — Resources</title></head>
+        <body style="font-family:Inter,system-ui;margin:18px">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank">MDN — Web Learning</a></li>
+            <li><a href="https://www.freecodecamp.org" target="_blank">freeCodeCamp</a></li>
+            <li><a href="https://www.theodinproject.com" target="_blank">The Odin Project</a></li>
+            <li><a href="https://codepen.io" target="_blank">CodePen</a></li>
+          </ul>
+        </body></html>`;
+      win.document.write(html); win.document.close();
+    });
+
+    document.getElementById('resetProgress').addEventListener('click', ()=>{
+      // visual reset for this hub
+      editor.value = lessons['intro'].code.html;
+      alert('Hub reset to Intro.');
+    });
+
+    // init editor with lesson content
+    editor.value = lessons[current].code.html;
+    tabEls.forEach(t => t.classList.toggle('active', t.dataset.tab === currentTab));
+
+    // keyboard run (Ctrl/Cmd + Enter)
+    document.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ runPreview(); }
+    });
+
+    // preserve edits on blur
+    editor.addEventListener('blur', ()=>{
+      if(lessons[current].code) lessons[current].code[currentTab] = editor.value;
+    });
+
+    /* Loading behavior: after loading completes, always open view.html in fullpage iframe */
+    setTimeout(()=> {
+      // remove loader
+      const loader = document.getElementById('loading');
+      if(loader) loader.remove();
+
+      // open view.html in a fullpage iframe (no Azure fallback)
+      const iframe = document.createElement("iframe");
+      iframe.className = "fullpage";
+      iframe.src = "view.html";
+      iframe.setAttribute("aria-hidden", "false");
+      document.body.appendChild(iframe);
+
+      // The learn hub remains anchored to the bottom of the page (under the iframe).
+    }, 1000); // preserves original 1s delay
+
+    /* Prevent touch scroll */
+    document.body.addEventListener('touchmove', function(e){ e.preventDefault(); }, { passive:false });
+  </script>
+</body>
+</html>

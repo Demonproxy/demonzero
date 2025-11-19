@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DEMON</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+
+<style>
+body {margin:0; padding:0; background:#000; font-family:'Orbitron',sans-serif; color:white; overflow:hidden;}
+#iframe-controls{display:flex;justify-content:center;gap:10px;padding:12px;font-size:1.1em;border-bottom:3px solid;}
+#iframe-controls.default{background:linear-gradient(90deg,red,black,red);border-color:red;}
+#iframe-controls.trending{background:linear-gradient(90deg,gold,black,red);border-color:gold;}
+#iframe-controls.new{background:linear-gradient(90deg,limegreen,black,green);border-color:limegreen;}
+#iframe-controls.soap64{background:linear-gradient(90deg,lightblue,black,blue);border-color:lightblue;}
+button,input[type="button"],input[type="submit"]{background-color:black;color:red;border:2px solid red;border-radius:8px;padding:6px 12px;font-size:0.9em;font-family:'Orbitron',sans-serif;cursor:pointer;transition:all 0.2s ease-in-out;text-transform:uppercase;margin:2px;box-shadow:none;}
+button:hover{background-color:red;color:black;box-shadow:0 0 12px red,0 0 18px red;transform:scale(1.05);}
+button.soap64{background-color:black;color:lightblue;border:2px solid lightblue;}
+button.soap64:hover{background-color:lightblue;color:black;box-shadow:0 0 12px lightblue,0 0 18px blue;}
+.iframe-container{position:relative;width:95vw;height:calc(95vh - 70px);margin:20px auto;border-radius:14px;overflow:hidden;box-shadow:0 0 25px red;transition:box-shadow 0.3s ease-in-out;}
+.iframe-container.trending{box-shadow:0 0 25px red,0 0 50px gold;animation:trendingPulse 2s infinite alternate;}
+.iframe-container.new{box-shadow:0 0 25px limegreen,0 0 40px green;}
+.iframe-container.soap64{box-shadow:0 0 25px lightblue,0 0 40px blue;animation:soapPulse 2s infinite alternate;}
+@keyframes trendingPulse{0%{box-shadow:0 0 20px red,0 0 35px gold;}100%{box-shadow:0 0 40px red,0 0 70px gold;}}
+@keyframes soapPulse{0%{box-shadow:0 0 20px lightblue,0 0 35px blue;}100%{box-shadow:0 0 40px lightblue,0 0 70px blue;}}
+iframe{width:100%;height:100%;border:none;display:block;}
+.tag-badge{position:absolute;top:10px;right:10px;padding:6px 12px;font-size:0.9em;font-weight:bold;text-transform:uppercase;border-radius:6px;}
+.tag-badge.trending{background:gold;color:black;box-shadow:0 0 10px gold;}
+.tag-badge.new{background:limegreen;color:black;box-shadow:0 0 10px limegreen;}
+.tag-badge.soap64{background:lightblue;color:black;box-shadow:0 0 10px blue;}
+.floating-buttons{position:fixed;bottom:20px;left:20px;display:flex;flex-direction:column;gap:12px;z-index:1000;}
+.floating-buttons button{border:none;border-radius:10px;padding:10px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease-in-out;}
+.floating-buttons button.default{background:red;box-shadow:0 0 15px red,0 0 30px red;}
+.floating-buttons button.default:hover{box-shadow:0 0 25px #ff3333,0 0 50px red;transform:scale(1.05);}
+.floating-buttons button.trending{background:gold;box-shadow:0 0 15px gold,0 0 30px gold;}
+.floating-buttons button.trending:hover{box-shadow:0 0 25px gold,0 0 50px orange;transform:scale(1.05);}
+.floating-buttons button.new{background:limegreen;box-shadow:0 0 15px limegreen,0 0 30px green;}
+.floating-buttons button.new:hover{box-shadow:0 0 25px limegreen,0 0 50px green;transform:scale(1.05);}
+.floating-buttons button.soap64{background:linear-gradient(135deg,lightblue,blue);box-shadow:0 0 15px lightblue,0 0 30px blue;}
+.floating-buttons button.soap64:hover{box-shadow:0 0 25px lightblue,0 0 50px blue;transform:scale(1.05);}
+.floating-buttons img{width:24px;height:24px;filter:drop-shadow(0 0 5px black);}
+.soap64-btn{background:linear-gradient(135deg,lightblue,blue);color:white!important;border:none;border-radius:8px;padding:6px 14px;font-size:0.9em;font-weight:bold;cursor:pointer;text-decoration:none;transition:transform 0.2s ease,opacity 0.2s ease;}
+.soap64-btn:hover{transform:scale(1.05);opacity:0.9;box-shadow:0 0 12px lightblue,0 0 18px blue;}
+#pause-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(5px);color:white;font-size:3em;display:flex;justify-content:center;align-items:center;z-index:9999;pointer-events:none;opacity:0;transition:0.25s ease-in-out;}
+#pause-overlay.active{opacity:1;}
+</style>
+</head>
+<body>
+
+<div id="iframe-controls" class="default">
+  <button onclick="reloadFrame()">Reload</button>
+  <button onclick="window.location.href='g.html'">Back</button>
+  <button onclick="goFullscreen()">Fullscreen</button>
+  <button onclick="lockMouse()">Lock Mouse</button>
+  <button onclick="togglePause()">Pause</button>
+  <div id="extra-btns"></div>
+</div>
+
+<div id="iframe-wrapper" class="iframe-container">
+  <iframe id="game-frame" allow="pointer-lock"></iframe>
+  <div id="pause-overlay">PAUSED</div>
+  <div id="tag-badge" class="tag-badge"></div>
+</div>
+
+<div class="floating-buttons">
+  <button id="discord-btn" class="default" onclick="openDiscord()">
+    <img src="/image/discord.svg" alt="Discord">
+  </button>
+  <button id="blank-btn" class="default" onclick="openInBlank()">
+    <img src="/image/new.png" alt="Open in Tab">
+  </button>
+</div>
+
+<script>
+const iframe = document.getElementById("game-frame");
+
+iframe.addEventListener("click", () => {
+  iframe.requestPointerLock();
+});
+
+document.addEventListener("pointerlockchange", () => {
+  if(document.pointerLockElement === iframe){
+    document.addEventListener("mousemove", relayMove);
+  } else {
+    document.removeEventListener("mousemove", relayMove);
+  }
+});
+
+function relayMove(e){
+  const event = new MouseEvent("mousemove",{
+    bubbles:true,
+    cancelable:false,
+    movementX:e.movementX,
+    movementY:e.movementY,
+    clientX:0,
+    clientY:0
+  });
+  iframe.contentWindow.document.dispatchEvent(event);
+}
+
+let paused = false;
+function togglePause(){
+  paused = !paused;
+  const overlay = document.getElementById("pause-overlay");
+  iframe.style.pointerEvents = paused ? "none" : "auto";
+  overlay.classList.toggle("active", paused);
+}
+
+const params = new URLSearchParams(window.location.search);
+const initialGame = params.get("game");
+const tag = params.get("tag");
+const iframeWrapper = document.getElementById("iframe-wrapper");
+const tagBadge = document.getElementById("tag-badge");
+const iframeControls = document.getElementById("iframe-controls");
+const discordBtn = document.getElementById("discord-btn");
+const blankBtn = document.getElementById("blank-btn");
+const extraBtns = document.getElementById("extra-btns");
+
+let historyStack = [];
+let historyIndex = -1;
+
+if(initialGame) loadGame(initialGame);
+
+if(tag){
+  iframeWrapper.classList.add(tag);
+  tagBadge.textContent = tag;
+  tagBadge.classList.add(tag);
+  iframeControls.className = tag;
+  discordBtn.className = tag;
+  blankBtn.className = tag;
+  if(tag==="soap64"){
+    const soapBtn=document.createElement("a");
+    soapBtn.textContent="by soap64";
+    soapBtn.href="https://soapssite.web.app/";
+    soapBtn.target="_blank";
+    soapBtn.className="soap64-btn";
+    extraBtns.appendChild(soapBtn);
+  }
+}
+
+function loadGame(url){
+  iframe.src=url;
+  if(historyIndex < historyStack.length-1) historyStack = historyStack.slice(0, historyIndex+1);
+  historyStack.push(url);
+  historyIndex++;
+}
+
+function reloadFrame(){if(historyIndex>=0) iframe.src=historyStack[historyIndex];}
+
+function goFullscreen(){
+  if(iframe.requestFullscreen) iframe.requestFullscreen();
+  else if(iframe.mozRequestFullScreen) iframe.mozRequestFullScreen();
+  else if(iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
+  else if(iframe.msRequestFullscreen) iframe.msRequestFullscreen();
+}
+
+function openDiscord(){window.open("https://discord.gg/PRdAxgzMDg","_blank");}
+
+function openInBlank(){
+  if(!initialGame) return;
+  const gamePath = initialGame.replace(/^\/?game\//,"/game/");
+  const fullUrl = window.location.origin+gamePath;
+  const win = window.open("","_blank");
+  win.document.write(`<iframe src="${fullUrl}" style="border:none;width:100%;height:100%;"></iframe>`);
+  win.document.title="DEMON";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redirecting...</title>
+</head>
+<body>
+  <input type="text" id="addressBar" placeholder="Enter URL and press Enter" onkeydown="if(event.key==='Enter'){navigateToAddress();}">
+<script src="s/uv/uv.bundle.js" defer></script>
+<script src="s/uv/uv.config.js" defer></script>
+<script src="s/register-sw.js" defer></script>
+<script src="s/embed.js" defer></script>
+<script>
+  let tabs = [];
+  let activeTabId = null;
+
+  function createTab() {
+    const id = Date.now() + Math.random();
+    const tab = { id, title: 'New Tab', url: 'about:blank' };
+    tabs.push(tab);
+    renderTabs();
+    setActiveTab(id);
+  }
+
+  function closeTab(id) {
+    tabs = tabs.filter(t => t.id !== id);
+    if (activeTabId === id) {
+      if (tabs.length > 0) {
+        setActiveTab(tabs[tabs.length -1].id);
+      } else {
+        document.getElementById('content').innerHTML = '';
+        activeTabId = null;
+        renderTabs();
+      }
+    } else {
+      renderTabs();
+    }
+  }
+
+  function setActiveTab(id) {
+    activeTabId = id;
+    const tab = tabs.find(t => t.id === id);
+    if (tab) {
+      loadContent(tab);
+      document.getElementById('addressBar').value = tab.url === 'about:blank' ? '' : tab.url;
+    }
+    highlightActiveTab();
+  }
+
+  function highlightActiveTab() {
+    document.querySelectorAll('.tab').forEach(t => {
+      if (parseFloat(t.dataset.id) === activeTabId) {
+        t.classList.add('active');
+      } else {
+        t.classList.remove('active');
+      }
+    });
+  }
+
+  function renderTabs() {
+    const container = document.getElementById('tabs');
+    container.innerHTML = '';
+
+    tabs.forEach(t => {
+      const tabEl = document.createElement('div');
+      tabEl.className = 'tab';
+      tabEl.dataset.id = t.id;
+      if (t.id === activeTabId) tabEl.classList.add('active');
+
+      const span = document.createElement('span');
+      span.textContent = t.title;
+      tabEl.appendChild(span);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.innerHTML = '×';
+      closeBtn.className = 'close-btn';
+      closeBtn.onclick = (e) => { e.stopPropagation(); closeTab(t.id); };
+      tabEl.appendChild(closeBtn);
+
+      tabEl.onclick = () => setActiveTab(t.id);
+      container.appendChild(tabEl);
+    });
+
+    const plusBtn = document.createElement('button');
+    plusBtn.id = 'addTabBtn';
+    plusBtn.innerHTML = '+';
+    plusBtn.title = 'New Tab';
+    plusBtn.onclick = createTab;
+    container.appendChild(plusBtn);
+  }
+
+  function loadContent(tab) {
+    const container = document.getElementById('content');
+    container.innerHTML = '';
+
+    setTimeout(() => {
+      container.innerHTML = '';
+      if (tab.url && tab.url !== 'about:blank') {
+        const iframe = document.createElement('iframe');
+        iframe.src = `/search.html#${tab.url}`;
+        container.appendChild(iframe);
+      }
+    }, Math.random() * 1);
+  }
+
+  function navigateToAddress() {
+    const input = document.getElementById('addressBar');
+    let url = input.value.trim();
+    if (!url) return;
+
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      if (url.includes('.')) {
+        url = 'https://' + url;
+      } else {
+        url = searchEngine + encodeURIComponent(url);
+      }
+    }
+
+    if (activeTabId === null && tabs.length === 0) {
+      createTab();
+    }
+    const tab = tabs.find(t => t.id === activeTabId);
+    if (tab) {
+      tab.url = url;
+      tab.title = (() => { try { return new URL(url).hostname; } catch { return 'Search'; } })();
+      loadContent(tab);
+      renderTabs();
+    }
+  }
+
+  createTab();
+</script>
+</body>
+</html>

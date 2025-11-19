@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEMON</title>
+  <meta name="description" content="we got links that work for securly" />
+  <link rel="icon" type="image/png" href="../image/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+      background: black url('../image/glitch.gif') no-repeat center center fixed;
+      font-family: 'Orbitron', sans-serif;
+      background-size: cover;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    #site-title {
+      font-size: 4em;
+      color: red;
+      text-shadow: 0 0 15px red, 0 0 30px red;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: black;
+      color: red;
+      border: 2px solid red;
+      border-radius: 15px;
+      padding: 10px 25px;
+      font-size: 1.1em;
+      font-family: 'Orbitron', sans-serif;
+      box-shadow: 0 0 15px red;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      margin: 10px;
+    }
+
+    button:hover {
+      background-color: red;
+      color: black;
+      box-shadow: 0 0 25px red, 0 0 40px red;
+      transform: scale(1.05);
+    }
+
+    .cards-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+      padding-bottom: 60px;
+    }
+
+    .card {
+      background-color: rgba(0, 0, 0, 0.6);
+      border: 2px solid red;
+      border-radius: 15px;
+      padding: 25px;
+      margin: 15px;
+      width: 80%;
+      max-width: 600px;
+      box-shadow: 0 0 25px red;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1);
+      box-shadow: 0 0 35px red;
+    }
+
+    .card h2 {
+      color: red;
+      text-shadow: 0 0 10px red, 0 0 20px red;
+      margin-bottom: 15px;
+      font-size: 1.8em;
+    }
+
+    .card p {
+      color: #f88;
+      line-height: 1.4;
+      margin-bottom: 15px;
+      font-size: 1em;
+    }
+
+    .card a {
+      color: #ff4444;
+      text-decoration: none;
+      border: 1px solid red;
+      border-radius: 8px;
+      padding: 10px 20px;
+      display: inline-block;
+      box-shadow: 0 0 10px red;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .card a:hover {
+      background-color: red;
+      color: black;
+      box-shadow: 0 0 20px red;
+    }
+
+    .last-updated {
+      font-size: 0.9em;
+      color: #888;
+      margin-top: 10px;
+    }
+
+    #randomText {
+      text-align: center;
+      margin-top: 10px;
+      color: #555;
+      font-size: 16px;
+      transition: opacity 1s ease;
+    }
+
+    iframe {
+      border: none;
+      width: 100%;
+      max-width: 100%;
+      height: 480px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px red;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="site-title">DEMON Links</h1>
+    <button onclick="window.open('https://discord.gg/PRdAxgzMDg', '_blank')">Discord</button>
+    <button onclick="window.open('https://ubghub.org/?site=DEMON#', '_blank')">Vote On UBGhub</button>
+    <button onclick="window.open('https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__5uznCxUNFpHWUtBWTZLNzZKUzJMVldCVkNZU05URS4u', '_blank')">Link Forms</button>
+    <div id="randomText">get ur links here</div>
+  </header>
+
+  <main>
+    <div class="cards-container" id="cardsContainer"></div>
+  </main>
+
+  <script>
+    const cards = [
+      {
+        title: "learntocode",
+        description: "works for all virsions of securly.",
+        url: "https://learn.learntocode-demon.space",
+        updated: "Oct 31, 2025"
+      },
+    ];
+
+    const container = document.getElementById("cardsContainer");
+
+    // Add cards dynamically
+    cards.forEach(card => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h2>${card.title}</h2>
+        <p>${card.description}</p>
+        <a href="${card.url}" target="_blank">Open</a>
+        <div class="last-updated">Last updated: ${card.updated}</div>
+      `;
+      container.appendChild(div);
+    });
+
+    // Add final card with iframe
+    const iframeCard = document.createElement("div");
+    iframeCard.className = "card";
+    iframeCard.innerHTML = `
+      <h2>Forms</h2>
+      <p>new link suggestions?</p>
+      <iframe src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__5uznCxUNFpHWUtBWTZLNzZKUzJMVldCVkNZU05URS4u"
+      allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen></iframe>
+      <div class="last-updated">Last updated: Oct 31, 2025</div>
+    `;
+    container.appendChild(iframeCard);
+
+    // Random text cycling
+    const texts = [
+      "Email me if the proxies get blocked.",
+        "DEMON was created by one person, me.",
+        "Bro, Securly is getting crazy.",
+        "Go to the about page to see more stuff about the site.",
+        "Every ten seconds, the text here changes.",
+        "Passwords (in the settings page) are for getting extra stuff on the site.",
+        "If you want me to add something to the site, or have recommendations, email or DM me, and I may add it...",
+        "School lunch, good or bad?",
+        "Should I add more themes?",
+        "I was thinking of adding an ed cloak, but that could confuse people.",
+        "joining discord gives you an update password",
+        "67",
+        "UI update coming soon trust...",
+        "I don't like k-pop demon hunters cuz they hunt demons and I am Demon.",
+        "on the UI update im going to add a new theme and its gonna be gonna be golden.",
+        "if you want me to rearrange the trending game order, just tell me on discord",
+        "10 points to the person who can figure it out...",
+        "https://gullible.online/",
+        "https://ubghub.org/?site=DEMON#",
+        "vote for me!!! https://ubghub.org/?site=DEMON#",
+        "plz vote https://ubghub.org/?site=DEMON#",
+        "you should go here https://ubghub.org/?site=DEMON#",
+        "actually, i go by gilbert",
+        "why do people make proxies on google sites",
+        "truffled the goat",
+        "everyone using eruda these days...",
+        "got a problem?",
+        "have a bread and butter sandwich site",
+        "personally, i think we're cooked cuz i was thinkin of addin fugin... steal o brainrot",
+        "PO... TA... TO!!!",
+        "im running out of ideas of things to put here",
+        "oh -Py",
+        "should i do anything special for holidays?",
+        "git clone https://github.com/SPS/securly.git",
+        "sybau about low taper fade",
+        "guys, STOP DELETING THE SYNCFIDDLE CHAT!!!",
+        "remember skibidi.lat?",
+        "what link are you on rn?",
+        "view count sky rocketing",
+        "an i a bit famous?",
+        "do people even read these? -mojang no but actually, do people?",
+        "supercounter goat.",
+        "BRO THIS F*CKING BACKPACK RULE!!!!!!",
+        "why does everyone think im a guy?",
+        "alt?",
+        "you guys know i could be anyone, so stop talking shit about me cuz i could be listening",
+        "1mchenderson1, SYBAU",
+        "1mchenderson1, SYBAU",
+        "1mchenderson1, SYBAU",
+        "1mchenderson1, SYBAU",
+        "1mchenderson1, SYBAU",
+    ];
+
+    const textEl = document.getElementById("randomText");
+    function updateText() {
+      textEl.style.opacity = 0;
+      setTimeout(() => {
+        textEl.textContent = texts[Math.floor(Math.random() * texts.length)];
+        textEl.style.opacity = 1;
+      }, 1000);
+    }
+    setInterval(updateText, 10000);
+  </script>
+
+</body>
+</html>

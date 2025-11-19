@@ -1,0 +1,89 @@
+/* card.css */
+
+/* Core card base */
+.card {
+  position: relative;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  will-change: transform;
+  transition: transform 450ms cubic-bezier(.03,.98,.52,.99);
+  overflow: visible;
+  isolation: isolate;
+  z-index: 0;
+}
+
+/* Inner wrapper (content layer) */
+.card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(.03,.98,.52,.99);
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2; /* content ABOVE glow */
+}
+
+/* Glow/shine layer behind content */
+.card__shine {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 180ms ease, background 120ms linear;
+  mix-blend-mode: screen;
+  z-index: 1; /* 👈 BELOW text, buttons, etc. */
+}
+
+.card img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 450ms cubic-bezier(.03,.98,.52,.99), box-shadow 350ms;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  background: rgba(255,255,255,0.02);
+  z-index: 3;
+}
+
+/* Subtle hover lift */
+.card:hover img {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+/* Explosion overlay */
+.shatter-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.shatter-piece {
+  position: absolute;
+  overflow: hidden;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.card-clone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  user-select: none;
+}

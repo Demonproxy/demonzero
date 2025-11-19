@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="png/logo.png" />
+  <title>Truffled</title>
+
+  <!-- UV Scripts -->
+  <script src="s/uv/uv.bundle.js" defer></script>
+  <script src="s/uv/uv.config.js" defer></script>
+  <script src="s/register-sw.js" defer></script>
+  <script src="s/embed.js" defer></script>
+  <script src="js/panic.js" defer></script>
+  <script src="js/right.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    #random-text {
+      font-size: 0.9em;
+      color: gray;
+    }
+
+    img {
+      margin-top: 10px;
+      height: 200px;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+  <div class="content">
+    <h1>Welcome to Truffled</h1>
+
+    <form id="uv-form" onsubmit="event.preventDefault(); navigateToAddress();">
+      <input type="text" id="addressBar" placeholder="Enter URL or search...">
+      <div id="random-text"></div>
+    </form>
+  </div>
+
+  <script>
+    // Wait for UV scripts to load
+    window.addEventListener("load", () => {
+      if (typeof __uv$config === "undefined") {
+        console.error("Ultraviolet config not found. Check your script paths.");
+        return;
+      }
+    });
+
+    async function navigateToAddress() {
+      const input = document.getElementById("addressBar");
+      let value = input.value.trim();
+      if (!value) return;
+
+      // Turn plain text into search if not URL
+      if (!value.startsWith("http://") && !value.startsWith("https://")) {
+        if (value.includes(".")) {
+          value = "https://" + value;
+        } else {
+          value = "https://duckduckgo.com/?q=" + encodeURIComponent(value);
+        }
+      }
+
+      // Encode using UV's built-in function
+      const encodedUrl = __uv$config.prefix + __uv$config.encodeUrl(value);
+
+      // Redirect instantly through the UV proxy
+      window.location.href = encodedUrl;
+    }
+
+    // Random text list
+    const texts = [
+      "Games with your Desire!",
+      "auk.cc on tiktok",
+      "the nether...",
+      "Gatekeep this at all cost",
+      "im a bun im a bun",
+      "Join the discord for more links",
+      "mttg in the works",
+      "linux > macos",
+      "king lebron...",
+      "I need money, cashapp: $pumpedkidd",
+      "Chickenbutt",
+      "mario pleaseeeeeee",
+      "reeeeee boiiiiiiii lol moment",
+      "dab on the haters",
+      "bocchi the rock firee",
+      "frogies sybersecurity class",
+      "npm run fart",
+      "porting games is my passion",
+      "MEOWL",
+      "AYE WASSUP COOKIE. calm down g",
+      "What??? is this even possible???????????",
+      "eunoia is a CLANKER",
+      "labubu?",
+      "yall have a good night",
+      "steamrip my goat <333"
+    ];
+
+    const randomText = texts[Math.floor(Math.random() * texts.length)];
+    const container = document.getElementById("random-text");
+    container.textContent = randomText;
+
+    // Easter egg for Mario
+    if (randomText === "mario pleaseeeeeee") {
+      const img = document.createElement("img");
+      img.src = "/extra/mario.png";
+      img.alt = "pleaseeeeeee";
+      container.appendChild(img);
+    }
+  </script>
+</body>
+</html>

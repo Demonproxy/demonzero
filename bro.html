@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEMON</title>
+  <link id="theme-stylesheet" rel="stylesheet" href="style.css" />
+<script>
+  if (localStorage.getItem("cleverCloak") === "true") {
+  // Clever Cloak is ON — do your stuff here
+  document.title = "Clever | Portal";
+        const favicon = document.querySelector("link[rel='icon']");
+        if (favicon) {
+          favicon.href = "https://pbs.twimg.com/profile_images/1676663837423194112/yw0xwYoT_400x400.jpg";
+        }
+      }
+</script>
+<script>
+  const savedTheme = localStorage.getItem("theme") || "style.css";
+  if (savedTheme !== "custom") {
+    document.getElementById("theme-stylesheet").href = savedTheme;
+  }
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const bannedUsers = ["change",]; // Add more usernames here
+    const username = localStorage.getItem("username");
+
+    if (username && bannedUsers.includes(username.toLowerCase())) {
+      window.location.href = "banned.html";
+    }
+  });
+</script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://www.freeiconspng.com/thumbs/gaming-logo/cool-black-gaming-logo--bad-character-png-free-download-4.png" />
+  <button onclick="location.href='demon.html'">Home</button>
+<h1 id="site-title">YOU ARE NOT ME.</h1>
+
+ <script>
+document.addEventListener("keydown", function (e) {
+    if (e.key === "F12" || (e.ctrlKey && e.shiftKey && e.key === "I")) {
+        e.preventDefault();
+        alert("nice try buddy.");
+    }
+});
+</script>

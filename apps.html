@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEMON</title>
+
+  <link id="theme-stylesheet" rel="stylesheet" href="style.css" />
+  <script src="notification.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://www.freeiconspng.com/thumbs/gaming-logo/cool-black-gaming-logo--bad-character-png-free-download-4.png" />
+
+  <style>
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 0 10px;
+    }
+
+    .search-form input {
+      flex-grow: 1;
+      padding: 12px 15px;
+      font-size: 1em;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: #121418;
+      color: #eee;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      border: none;
+      outline: none;
+      box-shadow: none;
+    }
+
+
+    .card h2 {
+      margin: 8px 0 12px 0;
+      font-size: 14px;
+      text-align: center;
+      color: red;
+      pointer-events: none;
+    }
+
+    .card img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      border-radius: 10px;
+      transition: transform 450ms cubic-bezier(.03,.98,.52,.99);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+
+    .card img:hover {
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+    }
+
+    .card.empty {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      pointer-events: none;
+    }
+
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+
+<body>
+  <button onclick="location.href='demon.html'" class="back-btn">Back</button>
+
+  <div class="h2">Total Apps: <span id="gameCount"></span></div>
+
+  <form class="search-form" onsubmit="return false;">
+    <input type="text" id="searchInput" placeholder="Search...">
+  </form>
+
+  <div class="grid" id="gameGrid">
+    <div class="card"><h2>example</h2><img src="app-icon/example.png" data-link="app.html?app=/app/example.html"></div>
+  </div>
+
+  <script>
+    const gameGrid = document.getElementById("gameGrid");
+    const gameCount = document.getElementById("gameCount");
+    const searchInput = document.getElementById("searchInput");
+
+    const updateCount = () => {
+      const visibleCards = [...gameGrid.children].filter(c => !c.dataset.placeholder && c.style.display !== "none");
+      gameCount.textContent = visibleCards.length;
+    };
+
+    searchInput.addEventListener("input", () => {
+      const term = searchInput.value.toLowerCase().trim();
+      [...gameGrid.children].forEach(card => {
+        const title = card.querySelector("h2")?.textContent.toLowerCase() || "";
+        card.style.display = title.includes(term) ? "" : "none";
+      });
+      updateCount();
+    });
+
+    updateCount();
+
+    // ---------- SHATTER EFFECT ----------
+    function shatterCard(card, url, options = {}) {
+      const rows = options.rows || 6;
+      const cols = options.cols || 6;
+      const durationMs = options.durationMs || 700;
+
+      const rect = card.getBoundingClientRect();
+      const pieceWidth = rect.width / cols;
+      const pieceHeight = rect.height / rows;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'shatter-overlay';
+      overlay.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px;position:fixed;pointer-events:none;z-index:9999;`;
+      document.body.appendChild(overlay);
+
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const piece = document.createElement('div');
+          piece.className = 'shatter-piece';
+          piece.style.left = (x * pieceWidth) + 'px';
+          piece.style.top = (y * pieceHeight) + 'px';
+          piece.style.width = pieceWidth + 'px';
+          piece.style.height = pieceHeight + 'px';
+          piece.style.position = 'absolute';
+          piece.style.overflow = 'hidden';
+          const clone = card.cloneNode(true);
+          clone.style.position = 'absolute';
+          clone.style.left = (-x * pieceWidth) + 'px';
+          clone.style.top = (-y * pieceHeight) + 'px';
+          piece.appendChild(clone);
+          overlay.appendChild(piece);
+        }
+      }
+
+      card.remove();
+
+      requestAnimationFrame(() => {
+        overlay.querySelectorAll('.shatter-piece').forEach(piece => {
+          const dx = (Math.random() - 0.5) * 400;
+          const dy = (Math.random() - 0.5) * 400;
+          const rz = (Math.random() - 0.5) * 720;
+          piece.style.transition = `transform ${durationMs}ms ease-out, opacity ${durationMs}ms ease-out`;
+          piece.style.transform = `translate(${dx}px, ${dy}px) rotate(${rz}deg)`;
+          piece.style.opacity = '0';
+        });
+      });
+
+      setTimeout(() => {
+        overlay.remove();
+        window.location.href = url;
+      }, durationMs);
+    }
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const link = card.querySelector('img')?.dataset.link;
+        if (link) shatterCard(card, link);
+      });
+    });
+
+    // ---------- 3D CARD TILT ----------
+    (function setup3DEffectOnCard() {
+      const MAX_ROTATE = 15;
+      const POP_Z = 42;
+      const SCALE = 1.05;
+      const IMG_POP_MAX = 22;
+      const IMG_SCALE_MAX = 1.07;
+      const SHINE_OPACITY = 0.28;
+
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        let shine = document.createElement('div');
+        shine.className = 'card__shine';
+        card.appendChild(shine);
+        const img = card.querySelector('img');
+        let raf = null;
+
+        function handleMove(e) {
+          const ev = e.touches ? e.touches[0] : e;
+          const rect = card.getBoundingClientRect();
+          const x = ev.clientX - rect.left;
+          const y = ev.clientY - rect.top;
+          const nx = (x - rect.width / 2) / (rect.width / 2);
+          const ny = (y - rect.height / 2) / (rect.height / 2);
+
+          const rotY = nx * MAX_ROTATE;
+          const rotX = -ny * MAX_ROTATE;
+          const popZ = POP_Z * (0.6 + (Math.abs(nx) + Math.abs(ny)) * 0.2);
+          const imgPop = IMG_POP_MAX * (0.55 + (Math.abs(nx) + Math.abs(ny)) * 0.45);
+          const imgScale = 1 + (IMG_SCALE_MAX - 1) * (0.5 + (Math.abs(nx) + Math.abs(ny)) / 2);
+          const shineX = (x / rect.width) * 100;
+          const shineY = (y / rect.height) * 100;
+
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(${popZ}px) scale(${SCALE})`;
+            shine.style.opacity = '1';
+            shine.style.background = `radial-gradient(circle at ${shineX}% ${shineY}%, rgba(255,255,255,${SHINE_OPACITY}) 0%, transparent 55%)`;
+            if (img) img.style.transform = `translateZ(${imgPop}px) scale(${imgScale})`;
+          });
+        }
+
+        function handleLeave() {
+          if (raf) cancelAnimationFrame(raf);
+          card.style.transform = '';
+          shine.style.opacity = '0';
+          if (img) img.style.transform = '';
+        }
+
+        card.addEventListener('pointermove', handleMove);
+        card.addEventListener('pointerleave', handleLeave);
+      });
+    })();
+  </script>
+</body>
+</html>

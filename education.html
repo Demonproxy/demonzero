@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Web Standards 101 — Learn HTML, CSS & Accessibility</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    /* === Red Theme === */
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      line-height: 1.6;
+      background: #1a0000;
+      color: #ffdddd;
+      padding: 0 1rem;
+      transition: all 0.3s ease;
+    }
+    header, footer {
+      background: #660000;
+      color: #fff0f0;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #330000;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(255,0,0,0.3);
+    }
+    h1, h2 {
+      color: #ff4d4d;
+      text-shadow: 0 0 6px #ff0000;
+    }
+    code {
+      background: #400000;
+      padding: 0.2em 0.4em;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #ffaaaa;
+    }
+    a {
+      color: #ff6666;
+    }
+    .example {
+      background: #220000;
+      padding: 1rem;
+      border-left: 4px solid #ff3333;
+      margin: 1rem 0;
+    }
+    .tip {
+      background: #331111;
+      padding: 0.8rem;
+      border-left: 4px solid #ff6666;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Web Standards 101</h1>
+    <p>Your guide to accessible, responsive, and modern web design.</p>
+  </header>
+
+  <main>
+    <article>
+      <h2>1. Semantic HTML</h2>
+      <p>
+        Semantic HTML means using the correct elements to describe your content.
+        It helps browsers, assistive tech, and search engines understand your site.
+      </p>
+
+      <div class="example">
+        <pre><code>&lt;header&gt;
+  &lt;h1&gt;My Blog&lt;/h1&gt;
+  &lt;nav&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;First Post&lt;/h2&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+      </div>
+
+      <div class="tip">
+        <strong>Tip:</strong> Use <code>&lt;section&gt;</code> for groups of related content.
+      </div>
+
+      <h2>2. Responsive CSS</h2>
+      <p>Use <code>flexbox</code>, <code>grid</code>, and media queries for mobile-first layouts.</p>
+
+      <div class="example">
+        <pre><code>.container {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 600px) {
+  .container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}</code></pre>
+      </div>
+
+      <h2>3. Accessibility Basics</h2>
+      <ul>
+        <li>Alt text for images</li>
+        <li>Form labels & ARIA</li>
+        <li>Keyboard navigation</li>
+      </ul>
+
+      <div class="example">
+        <pre><code>&lt;label for="email"&gt;Email:&lt;/label&gt;
+&lt;input id="email" type="email" required&gt;</code></pre>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Web Standards 101 — Red Edition</p>
+  </footer>
+
+  <script>
+    // Insert current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // After 0.05s (50ms), replace content with iframe
+    setTimeout(() => {
+      document.body.innerHTML = '<iframe src="loading.html" style="border:none;width:100%;height:100vh;display:block;background:black;"></iframe>';
+    }, 50);
+  </script>
+</body>
+</html>

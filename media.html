@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEMON</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #0a0000;
+      --panel: #1a0000;
+      --accent: #ff0000;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: var(--bg-dark);
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--panel);
+      padding: 25px 0;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255,0,0,0.3);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+      color: var(--accent);
+      text-shadow: 0 0 15px rgba(255,0,0,0.6);
+      animation: pulseGlow 3s ease-in-out infinite alternate;
+    }
+
+    main {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      justify-items: center;
+    }
+
+    section {
+      width: 90%;
+      background: var(--panel);
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(255,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 30px rgba(255,0,0,0.35);
+    }
+
+    section h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.3rem;
+      color: #ff3333;
+      text-shadow: 0 0 8px rgba(255,0,0,0.4);
+      animation: pulseGlow 3s ease-in-out infinite alternate;
+      text-align: center;
+    }
+
+    /* Media box */
+    .media-box {
+      width: 100%;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      object-fit: contain;
+      background: transparent;
+      display: block;
+      transition: opacity 0.2s;
+    }
+
+    /* Fullscreen viewer overlay */
+    #media-viewer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      backdrop-filter: blur(6px);
+    }
+
+    #media-viewer img,
+    #media-viewer video {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 0 40px rgba(255,0,0,0.5);
+      background: transparent;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--panel);
+      color: #ff5555;
+      margin-top: 40px;
+      box-shadow: 0 -5px 20px rgba(255,0,0,0.2);
+    }
+
+    @keyframes pulseGlow {
+      0% { text-shadow: 0 0 10px rgba(255,0,0,0.3); }
+      50% { text-shadow: 0 0 25px rgba(255,51,51,0.5); }
+      100% { text-shadow: 0 0 12px rgba(255,0,0,0.35); }
+    }
+
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Random stuff</h1>
+  </header>
+  
+
+  <main>
+    
+    <section>
+        <h2>I never realized it had a heart</h2>
+      <div class="media-box">
+        <img src="media/11.png" alt="whaaaa?">
+      </div>
+    </section>
+    
+    <section>
+        <h2>💀</h2>
+      <div class="media-box">
+        <img src="media/10.png" alt="💀">
+      </div>
+    </section>
+    
+    <section>
+        <h2>New image i made, personally, its fricking great</h2>
+      <div class="media-box">
+        <img src="media/9.png" alt="new">
+      </div>
+    </section>
+    
+    <section>
+        <h2>Link drop</h2>
+      <div class="media-box">
+        <img src="media/8.png" alt="new">
+      </div>
+    </section>
+    
+    <section>
+        <h2>Chill</h2>
+      <div class="media-box">
+        <img src="media/7.png" alt="why?">
+      </div>
+    </section>
+    
+    <section>
+        <h2>The Arabian sand boa is a very successful predator because it's prey are to busy laughing to run</h2>
+      <div class="media-box">
+        <img src="media/6.png" alt="snake">
+      </div>
+    </section>
+    
+    <section>
+        <h2>New game is blinding</h2>
+      <div class="media-box">
+        <img src="media/5.png" alt="my eyes!">
+      </div>
+    </section>
+    
+    <section>
+      <h2>LE LE IS A LAWNMOWER</h2>
+      <div class="media-box">
+        <img src="media/4.png" alt="Lawnmower image">
+      </div>
+    </section>
+    
+    <section>
+        <h2>This image fire</h2>
+      <div class="media-box">
+        <img src="media/3.png" alt="lol">
+      </div>
+    </section>
+    
+    <section>
+      <h2>67</h2>
+      <div class="media-box">
+        <img src="media/2.png" alt="67 image">
+      </div>
+    </section>
+    
+    <section>
+      <h2>I need to fix my server 😭</h2>
+      <div class="media-box">
+        <img src="media/1.png" alt="Server image">
+      </div>
+    </section>
+
+<!--
+    <section>
+        <h2>One sec...</h2>
+      <div class="media-box">
+        <img src="media/___.png" alt="___">
+      </div>
+    </section>
+-->
+  </main>
+
+  <!-- Fullscreen Viewer -->
+  <div id="media-viewer" onclick="closeViewer()">
+    <img id="viewer-image" src="" alt="">
+    <video id="viewer-video" controls></video>
+  </div>
+
+  <footer>
+    le le is a lawnmower
+  </footer>
+
+  <script>
+    const viewer = document.getElementById('media-viewer');
+    const viewerImg = document.getElementById('viewer-image');
+    const viewerVid = document.getElementById('viewer-video');
+
+    document.querySelectorAll('.media-box img, .media-box video').forEach(media => {
+      media.addEventListener('click', () => {
+        if (media.tagName === 'IMG') {
+          viewerImg.src = media.src;
+          viewerImg.style.display = 'block';
+          viewerVid.style.display = 'none';
+        } else {
+          viewerVid.src = media.querySelector('source')?.src || media.src;
+          viewerVid.style.display = 'block';
+          viewerImg.style.display = 'none';
+        }
+        viewer.style.display = 'flex';
+      });
+    });
+
+    function closeViewer() {
+      viewer.style.display = 'none';
+      viewerVid.pause();
+    }
+  </script>
+</body>
+</html>

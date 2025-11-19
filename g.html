@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ65CLYL9R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-VJ65CLYL9R');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEMON</title>
+
+  <!-- Link to external CSS -->
+  <link id="theme-stylesheet" rel="stylesheet" href="style.css" />
+  <script src="notification.js"></script>
+
+  <!-- Fonts and Favicon -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://www.freeiconspng.com/thumbs/gaming-logo/cool-black-gaming-logo--bad-character-png-free-download-4.png" />
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = localStorage.getItem("username");
+      if (user === "UBGgoat") {
+        document.getElementById("UBG").style.display = "inline-block";
+      }
+
+    });
+
+    const savedTheme = localStorage.getItem("theme") || "style.css";
+    if (savedTheme !== "custom") {
+      document.getElementById("theme-stylesheet").href = savedTheme;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const bannedUsers = ["change"]; // Add more usernames here
+      const username = localStorage.getItem("username");
+
+      if (username && bannedUsers.includes(username.toLowerCase())) {
+        window.location.href = "banned.html";
+      }
+    });
+  </script>
+
+  <style>
+    /* ---------- base layout ---------- */
+    body {
+      overflow-y: auto;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 30px auto;
+      padding: 0 10px;
+    }
+
+    .search-form input[type="text"] {
+      flex-grow: 1;
+      padding: 12px 15px;
+      font-size: 1em;
+      border-radius: 10px;
+      font-family: 'Orbitron', sans-serif;
+      border: none;
+      outline: none;
+      background: #121418;
+      color: #eee;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+
+    /* ---------- card - 3D container ---------- */
+    .card {
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      cursor: pointer;
+
+      /* IMPORTANT for 3D */
+      transform-style: preserve-3d;
+      perspective: 1000px; 
+      will-change: transform;
+      transition: transform 450ms cubic-bezier(.03,.98,.52,.99);
+      min-height: 180px;
+      overflow: visible;
+
+      /* fix ghosting: create isolation/staking context so transforms won't blend with siblings */
+      isolation: isolate;
+      z-index: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    /* put hovered card above neighbors so scale won't show through */
+    .card:hover,
+    .card:focus-within {
+      z-index: 20;
+    }
+
+    /* inner wrapper used by the 3D effect (created by JS) */
+    .card__inner {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 420ms cubic-bezier(.03,.98,.52,.99);
+      will-change: transform;
+      pointer-events: none; /* allow card-level pointer handling */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    /* title inside card should also be transformable */
+    .card h2 {
+      margin: 8px 0 12px 0;
+      font-size: 14px;
+      text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 450ms cubic-bezier(.03,.98,.52,.99), color 200ms;
+      will-change: transform;
+      user-select: none;
+      pointer-events: none;
+      color: red;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      z-index: 5; /* ensure text sits above the image and shine */
+    }
+
+    /* image is the element that "pops out" */
+    .card img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: transform 450ms cubic-bezier(.03,.98,.52,.99), box-shadow 350ms;
+      transform-style: preserve-3d;
+      will-change: transform;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      background: rgba(255,255,255,0.02);
+      pointer-events: auto; /* allow click detection if needed */
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      z-index: 4; /* sits above the shine but below the text */
+    }
+
+    .card img:hover { /* subtle hover scale (JS will handle main transform) */
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+    }
+
+    /* Remove colored glow rules — we keep base visuals only (no extra glow) */
+
+    /* card shine overlay style */
+    .card__shine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 180ms ease, background 120ms linear;
+      z-index: 1; /* lowered so the shine sits under the image and under the text */
+      mix-blend-mode: screen;
+    }
+
+    /* tags (trending/new) */
+    .card.trending {
+      border: 2px solid gold;
+      box-shadow: 0 6px 20px rgba(255,210,50,0.04), 0 14px 40px rgba(0,0,0,0.6);
+    }
+    
+    .card.new {
+      border: 2px solid green;
+      box-shadow: 0 6px 20px rgba(255,210,50,0.04), 0 14px 40px rgba(0,0,0,0.6);
+    }
+    
+    .card.new {
+      border: 2px solid green;
+      box-shadow: 0 6px 20px rgba(255,210,50,0.04), 0 14px 40px rgba(0,0,0,0.6);
+    }
+
+    .card.trending::before,
+    .card.new::before {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 0.7rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      transform-style: preserve-3d;
+      transition: transform 300ms;
+      pointer-events: none;
+      z-index: 6; /* keep tag label above everything */
+    }
+
+    .card.trending::before {
+      content: "TRENDING";
+      background: linear-gradient(90deg, #ffce00, #ff6a00);
+      color: #111;
+      box-shadow: 0 4px 14px rgba(255,110,0,0.2);
+    }
+    .card.new::before {
+      content: "NEW";
+      background: linear-gradient(90deg, #00ff7a, #00c853);
+      color: #021;
+      box-shadow: 0 4px 14px rgba(0,200,100,0.15);
+    }
+
+    /* small reset when leaving */
+    .card.reset {
+      transition: transform 550ms cubic-bezier(.2,.9,.3,1);
+    }
+
+    /* make the last text card look decent */
+    .card.bigtext {
+      min-height: 140px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* responsive */
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* minimal styles for shatter pieces (does not change existing styles) */
+    .shatter-overlay { position: fixed; left:0; top:0; pointer-events:none; z-index:9999; }
+    .shatter-piece { position: absolute; overflow: hidden; will-change: transform, opacity; backface-visibility: hidden; }
+    .shatter-piece .card-clone { position: absolute; left:0; top:0; transform-origin: 0 0; pointer-events:none; user-select:none; }
+
+    /* placeholder card that occupies space but appears empty */
+    .card.empty {
+      /* keep same sizing but remove visuals */
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      pointer-events: none;
+      color: transparent;
+    }
+
+.search-form {
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+  z-index: 9999;
+}
+
+.search-form input[type="text"] {
+  flex-grow: 1; /* input fills the available space */
+  padding: 12px 15px;
+  font-size: 1em;
+  border: 2px solid red;
+  border-radius: 10px;
+  background-color: #111;
+  color: red;
+  box-shadow: 0 0 10px red;
+  font-family: 'Orbitron', sans-serif;
+}
+
+  </style>
+</head>
+
+<body>
+  <button onclick="location.href='demon.html'" class="back-btn">Back</button>
+  <button onclick="window.open('https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__5uznCxUOUc1WDBDMUcyMTVPUkg4RUhLTTROVTZHUC4u', '_blank')">Game Forms</button>
+  <button id="toggleOrderBtn">Sort: Trending</button>
+
+  <div class="h2">Total: <span id="gameCount"></span></div>
+
+  <!-- 🔎 Search bar -->
+  <form class="search-form" onsubmit="return false;">
+    <input type="text" id="searchInput" placeholder="Search...">
+  </form>
+
+  <div class="grid" id="gameGrid">
+    <div class="card trending"><h2>Hollow Knight</h2><img src="icons/hollow-knight.png" data-link="iframe.html?game=/game/hollow-knight.html&tag=trending"></div>
+    <div class="card"><h2>Superhot</h2><img src="icons/superhot.png" data-link="iframe.html?game=/game/superhot.html"></div>
+    <div class="card"><h2>ULTRAKILL</h2><img src="icons/ultrakill.png" data-link="iframe.html?game=/game/ULTRAKILL/index.html"></div>
+    <div class="card"><h2>Undertale</h2><img src="icons/undertale.png" data-link="iframe.html?game=/game/undertale.html"></div>
+    <div class="card"><h2>Undertale Yellow</h2><img src="icons/under.png" data-link="iframe.html?game=/game/under.html"></div>
+    <div class="card"><h2>Celeste</h2><img src="icons/celest.png" data-link="iframe.html?game=/game/celest.html"></div>
+    <div class="card"><h2>Celeste 2</h2><img src="icons/celest2.png" data-link="iframe.html?game=/game/celest2.html"></div>
+    <div class="card"><h2>Deltarune</h2><img src="icons/deltarune.png" data-link="iframe.html?game=/game/deltarune.html"></div>
+    <div class="card"><h2>TABS</h2><img src="icons/tabs.png" data-link="iframe.html?game=/game/tabs.html"></div>
+    <div class="card"><h2>GTA</h2><img src="icons/gta.png" data-link="iframe.html?game=/game/gta.html"></div>
+    <div class="card"><h2>GTA 2</h2><img src="icons/gta2.png" data-link="iframe.html?game=/game/gta2.html"></div>
+    <div class="card"><h2>Funny Battle Simulator (TABS)</h2><img src="icons/fbs.png" data-link="iframe.html?game=/game/fbs.html"></div>
+    <div class="card"><h2>Funny Battle Simulator 2 (TABS)</h2><img src="icons/fbs2.png" data-link="iframe.html?game=/game/fbs2.html"></div>
+    <div class="card"><h2>10 minutes till dawn</h2><img src="icons/10minutes.png" data-link="iframe.html?game=/game/10mineutestilldawn.html"></div>
+    <div class="card"><h2>KILLSTREAK</h2><img src="icons/killstreak.png" data-link="iframe.html?game=/game/killstreak.html&tag=soap64"></div>
+    <div class="card"><h2>Binding of Isaac Wrath of The Lamb</h2><img src="icons/isaac.png" data-link="iframe.html?game=/game/isaac.html"></div>
+    <div class="card"><h2>Among Us</h2><img src="icons/amongus.png" data-link="iframe.html?game=/game/amongus.html"></div>    
+    <div class="card trending"><h2>Slope</h2><img src="icons/slope.png" data-link="iframe.html?game=/game/slope.html&tag=trending"></div>
+    <div class="card"><h2>Slope 2</h2><img src="icons/slope2.png" data-link="iframe.html?game=/game/slope2.html"></div>
+    <div class="card"><h2>Slope 3</h2><img src="icons/slope3.png" data-link="iframe.html?game=/game/slope3.html&tag=new"></div>
+    <div class="card trending"><h2>Stickman hook</h2><img src="icons/stickman-hook.png" data-link="iframe.html?game=/game/stickman-hook.html&tag=trending"></div>
+    <div class="card trending"><h2>Ragdoll archers</h2><img src="icons/rag.png" data-link="iframe.html?game=/game/rag.html&tag=trending"></div>
+    <div class="card"><h2>Karlson</h2><img src="icons/karlson.png" data-link="iframe.html?game=/game/karlson.html"></div>
+    <div class="card"><h2>Slender</h2><img src="icons/slender.png" data-link="iframe.html?game=/game/slender.html"></div>
+    <div class="card"><h2>Bad Monday Simulator</h2><img src="icons/monday.png" data-link="iframe.html?game=/game/monday.html"></div>
+    <div class="card"><h2>Tom Clancy's Rainbow Six</h2><img src="icons/six.png" data-link="iframe.html?game=/game/six.html"></div>
+    <div class="card trending"><h2>FNAF</h2><img src="icons/fnaf.png" data-link="iframe.html?game=/game/fnaf.html&tag=trending"></div>
+    <div class="card"><h2>FNAF 2</h2><img src="icons/fnaf2.png" data-link="iframe.html?game=/game/fnaf2.html"></div>
+    <div class="card"><h2>FNAF 3</h2><img src="icons/fnaf3.png" data-link="iframe.html?game=/game/fnaf3.html"></div>
+    <div class="card"><h2>FNAF 4</h2><img src="icons/fnaf4.png" data-link="iframe.html?game=/game/fnaf4.html"></div>
+    <div class="card"><h2>FNAF world</h2><img src="icons/fnafworld.png" data-link="iframe.html?game=/game/fnafworld.html"></div>
+    <div class="card"><h2>FNAF Sister Location</h2><img src="icons/fnafsis.png" data-link="iframe.html?game=/game/fnafsis.html"></div>
+    <div class="card"><h2>FNAF Ultamate Custom Night</h2><img src="icons/fnafucn.png" data-link="iframe.html?game=/game/fnafucn.html"></div>
+    <div class="card"><h2>FNAF Pizzaria Simulator</h2><img src="icons/fnafpizza.png" data-link="iframe.html?game=/game/fnafpizza.html"></div>
+    <div class="card"><h2>FNAF Holloween</h2><img src="icons/fnafholloween.png" data-link="iframe.html?game=/game/fnafholloween.html"></div>
+    <div class="card"><h2>Steal A Brainrot</h2><img src="icons/stealabrianrot.png" data-link="iframe.html?game=/game/stealabrianrot.html"></div>
+    <div class="card"><h2>Steal A Brainrot Online</h2><img src="icons/stealabrianrotonline.png" data-link="iframe.html?game=/game/stealabrianrotOnline.html"></div>
+    <div class="card"><h2>Time Shooter</h2><img src="icons/shooter.png" data-link="iframe.html?game=/game/shooter.html"></div>
+    <div class="card"><h2>Time Shooter 2</h2><img src="icons/shooter2.png" data-link="iframe.html?game=/game/shooter2.html"></div>
+    <div class="card"><h2>Time Shooter 3</h2><img src="icons/shooter3.png" data-link="iframe.html?game=/game/shooter3.html"></div>
+    <div class="card"><h2>Escape Road</h2><img src="icons/road.png" data-link="iframe.html?game=/game/road.html"></div>
+    <div class="card"><h2>Escape Road 2</h2><img src="icons/road2.png" data-link="iframe.html?game=/game/road2.html"></div>
+    <div class="card"><h2>Sonic.EXE</h2><img src="icons/sonic.exe.png" data-link="iframe.html?game=/game/sonic.exe.html"></div>
+    <div class="card"><h2>Parappa The Rapper</h2><img src="icons/rapa.png" data-link="iframe.html?game=/game/rapa.html"></div>
+    <div class="card new"><h2>Football Bros</h2><img src="icons/football.png" data-link="iframe.html?game=/game/football.html"></div>
+    <div class="card"><h2>Fears To Fandom</h2><img src="icons/ftf.png" data-link="iframe.html?game=/game/ftf.html"></div>
+    <div class="card"><h2>Bendy And The Ink Machine</h2><img src="icons/bendy.png" data-link="iframe.html?game=/game/bendy.html"></div>
+    <div class="card"><h2>Block Blast</h2><img src="icons/block-blast.png" data-link="iframe.html?game=/game/block-blast.html"></div>
+    <div class="card"><h2>The Deadseat</h2><img src="icons/deadseat.png" data-link="iframe.html?game=/game/deadseat.html"></div>
+    <div class="card"><h2>Tetris</h2><img src="icons/tetris.png" data-link="iframe.html?game=/game/tetris.html"></div>
+    <div class="card new"><h2>Stick With It</h2><img src="icons/swi.png" data-link="iframe.html?game=/game/swi.html"></div>
+    <div class="card new"><h2>Super Smash Flash</h2><img src="icons/ssf.png" data-link="iframe.html?game=/game/ssf.html"></div>
+    <div class="card new"><h2>Super Smash Flash 2</h2><img src="icons/ssf2.png" data-link="iframe.html?game=/game/ssf2.html"></div>
+    <div class="card new"><h2>Getting Over It</h2><img src="icons/over.png" data-link="iframe.html?game=/game/over.html"></div>
+    <div class="card"><h2>Hotline Miami</h2><img src="icons/miami.png" data-link="iframe.html?game=/game/miami.html"></div>
+    <div class="card"><h2>Buckshot Roulette</h2><img src="icons/buckshot.png" data-link="iframe.html?game=/game/buckshot.html"></div>
+    <div class="card"><h2>BLOODMONEY!</h2><img src="icons/blood.png" data-link="iframe.html?game=/game/blood.html"></div>
+    <div class="card"><h2>Human Expenditure Program</h2><img src="icons/hep.png" data-link="iframe.html?game=/game/hep.html"></div>
+    <div class="card new"><h2>OMORI</h2><img src="icons/omori.png" data-link="iframe.html?game=/game/OMORI.html"></div>
+    <div class="card"><h2>Backrooms</h2><img src="icons/backrooms.png" data-link="iframe.html?game=/game/backrooms.html"></div>
+    <div class="card"><h2>R. E. P. O</h2><img src="icons/repo.png" data-link="iframe.html?game=/game/repo.html"></div>
+    <div class="card"><h2>DOOM</h2><img src="icons/doom.png" data-link="iframe.html?game=/game/doom.html"></div>
+    <div class="card"><h2>DOOM 2</h2><img src="icons/doom2.png" data-link="iframe.html?game=/game/doom2.html"></div>
+    <div class="card"><h2>We Become What We Behold</h2><img src="icons/become.png" data-link="iframe.html?game=/game/become.html"></div>
+    <div class="card"><h2>Baldi's Basics</h2><img src="icons/baldy.png" data-link="iframe.html?game=/game/baldy.html"></div>
+    <div class="card"><h2>There Is No Game</h2><img src="icons/no-game.png" data-link="iframe.html?game=/game/no-game.html"></div>
+    <div class="card"><h2>Dungeons And Degenerate Gamblers</h2><img src="icons/gamble.png" data-link="iframe.html?game=/game/gamble.html"></div>
+    <div class="card"><h2>Sonic The Hedgehog</h2><img src="icons/sonic.png" data-link="iframe.html?game=/game/sonic.html"></div>
+    <div class="card"><h2>Soundboard</h2><img src="icons/sound.png" data-link="iframe.html?game=/game/sound.html"></div>
+    <div class="card"><h2>Cuphead</h2><img src="icons/cuphead.png" data-link="iframe.html?game=/game/cuphead.html"></div>
+    <div class="card"><h2>Bad Time Simulator</h2><img src="icons/badtime.png" data-link="iframe.html?game=/game/badtime.html"></div>
+    <div class="card"><h2>Retro Bowl</h2><img src="icons/retro.png" data-link="iframe.html?game=/game/retro.html"></div>
+    <div class="card"><h2>Retro Bowl College</h2><img src="icons/retro2.png" data-link="iframe.html?game=/game/retro2.html"></div>
+    <div class="card"><h2>Gun Knight</h2><img src="icons/knight.png" data-link="iframe.html?game=/game/knight.html"></div>
+    <div class="card"><h2>Level Devil</h2><img src="icons/devil.png" data-link="iframe.html?game=/game/devil.html"></div>
+    <div class="card"><h2>Half Life</h2><img src="icons/half.png" data-link="iframe.html?game=/game/half.html"></div>
+    <div class="card"><h2>Half Life 2</h2><img src="icons/half2.png" data-link="iframe.html?game=/game/half2.html"></div>
+    <div class="card"><h2>Color Water Sort</h2><img src="icons/color.png" data-link="iframe.html?game=/game/color.html"></div>
+    <div class="card"><h2>Coreball</h2><img src="icons/coreball.png" data-link="iframe.html?game=/game/coreball.html"></div>
+    <div class="card"><h2>Don't Escape</h2><img src="icons/dont.png" data-link="iframe.html?game=/game/dont.html"></div>
+    <div class="card"><h2>Don't Escape 2</h2><img src="icons/dont2.png" data-link="iframe.html?game=/game/dont2.html"></div>
+    <div class="card"><h2>Don't Escape 3</h2><img src="icons/dont3.png" data-link="iframe.html?game=/game/dont3.html"></div>
+    <div class="card"><h2>The Deepest Sleep</h2><img src="icons/sleep.png" data-link="iframe.html?game=/game/sleep.html"></div>
+    <div class="card"><h2>Basket Random</h2><img src="icons/basket.png" data-link="iframe.html?game=/game/basket.html"></div>
+    <div class="card"><h2>City Smash</h2><img src="icons/city.png" data-link="iframe.html?game=/game/city.html"></div>
+    <div class="card"><h2>Plants Vs Zombies</h2><img src="icons/zombies.png" data-link="iframe.html?game=/game/zombies.html"></div>
+    <div class="card"><h2>Plants Vs Zombies 2</h2><img src="icons/zombies2.png" data-link="iframe.html?game=/game/zombies2.html"></div>
+    <div class="card"><h2>Raft</h2><img src="icons/raft.png" data-link="iframe.html?game=/game/raft.html"></div>
+    <div class="card"><h2>OvO</h2><img src="icons/ovo.png" data-link="iframe.html?game=/game/ovo.html"></div>
+    <div class="card"><h2>OvO 2</h2><img src="icons/ovo2.png" data-link="iframe.html?game=/game/ovo2.html"></div>
+    <div class="card"><h2>OvO 3</h2><img src="icons/ovo3.png" data-link="iframe.html?game=/game/ovo3.html"></div>
+    <div class="card"><h2>Fallout</h2><img src="icons/fallout.png" data-link="iframe.html?game=/game/fallout.html"></div>
+    <div class="card"><h2>People Playground</h2><img src="icons/people-playground.png" data-link="iframe.html?game=/game/people-playground.html"></div>
+    <div class="card"><h2>1v1.lol</h2><img src="icons/1v1.png" data-link="iframe.html?game=/game/1v1.html"></div>
+    <div class="card"><h2>Funny Shooter 2</h2><img src="icons/funny2.png" data-link="iframe.html?game=/game/funny2.html"></div>
+    <div class="card"><h2>Friday Night Funkin</h2><img src="icons/fnf.png" data-link="iframe.html?game=/game/fnf.html"></div>
+    <div class="card"><h2>Ragdoll Hit</h2><img src="icons/ragdoll.png" data-link="iframe.html?game=/game/ragdoll.html"></div>
+    <div class="card"><h2>Melon Playground</h2><img src="icons/melon-playground.png" data-link="iframe.html?game=/game/melon-playground.html"></div>
+    <div class="card"><h2>Minecraft</h2><img src="icons/minecraft.png" data-link="iframe.html?game=/game/minecraft.html"></div>
+    <div class="card"><h2>Flappy Bird</h2><img src="icons/bird.png" data-link="iframe.html?game=/game/bird.html"></div>
+    <div class="card"><h2>Thats Not My Neighbor</h2><img src="icons/thats.png" data-link="iframe.html?game=/game/thats/index.html"></div>
+    <div class="card"><h2>Deltatraveler</h2><img src="icons/delta.png" data-link="iframe.html?game=/game/delta.html"></div>
+    <div class="card"><h2>Paper.io</h2><img src="icons/paper.png" data-link="iframe.html?game=/game/paper.html"></div>
+    <div class="card"><h2>Jelly Drift</h2><img src="icons/jelly.png" data-link="iframe.html?game=/game/jelly.html"></div>
+    <div class="card"><h2>Bitlife</h2><img src="icons/bitlife.png" data-link="iframe.html?game=/game/bitlife.html"></div>
+    <div class="card"><h2>Hole.io</h2><img src="icons/hole.png" data-link="iframe.html?game=/game/hole.html"></div>
+    <div class="card"><h2>Silk</h2><img src="icons/silk.png" data-link="iframe.html?game=/game/silk.html"></div>
+    <div class="card"><h2>WebGL Fluid Simulation</h2><img src="icons/fluid.png" data-link="iframe.html?game=/game/fluid/index.html"></div>
+    <div class="card"><h2>Line Rider</h2><img src="icons/line.png" data-link="iframe.html?game=/game/line.html"></div>
+    <div class="card"><h2>Only Up</h2><img src="icons/up.png" data-link="iframe.html?game=/game/up.html"></div>
+    <div class="card"><h2>Justfall.lol</h2><img src="icons/fall.png" data-link="iframe.html?game=/game/fall.html"></div>
+    <div class="card"><h2>Sandboxels</h2><img src="icons/boxels.png" data-link="iframe.html?game=/game/sandboxels.html"></div>
+    <div class="card"><h2>Slice it All</h2><img src="icons/slice.png" data-link="iframe.html?game=/game/slice.html"></div>
+    <div class="card"><h2>Flappy Dunk</h2><img src="icons/dunk.png" data-link="iframe.html?game=/game/dunk.html"></div>
+    <div class="card"><h2>Bad Parenting</h2><img src="icons/bad.png" data-link="iframe.html?game=/game/bad.html"></div>
+    <div class="card"><h2>Granny</h2><img src="icons/granny.png" data-link="iframe.html?game=/game/granny.html"></div> 
+    <div class="card"><h2>Granny 2</h2><img src="icons/granny2.png" data-link="iframe.html?game=/game/granny2.html"></div>
+    <div class="card"><h2>Granny 3</h2><img src="icons/granny3.png" data-link="iframe.html?game=/game/granny3.html"></div>
+    <div class="card"><h2>Granny Online</h2><img src="icons/granny.png" data-link="iframe.html?game=/game/grannyonline.html"></div>
+    <div class="card"><h2>Gun Meyhem</h2><img src="icons/gun.png" data-link="iframe.html?game=/game/gun.html"></div>
+    <div class="card"><h2>Gun Meyhem 2</h2><img src="icons/gun2.png" data-link="iframe.html?game=/game/gun2.html"></div>
+    <div class="card"><h2>Bloons</h2><img src="icons/bloons.png" data-link="iframe.html?game=/game/bloons.html"></div>
+    <div class="card"><h2>Bloons TD6</h2><img src="icons/bloonstd6.png" data-link="iframe.html?game=/game/bloonstd6.html"></div>
+    <div class="card"><h2>Clash Of Vikings</h2><img src="icons/clans.png" data-link="iframe.html?game=/game/clans.html"></div>
+    <div class="card"><h2>Subway Surfers Barcelona</h2><img src="icons/sub1.png" data-link="iframe.html?game=/game/barcelona.html"></div>
+    <div class="card"><h2>Subway Surfers Beijing</h2><img src="icons/sub2.png" data-link="iframe.html?game=/game/beijing.html"></div>
+    <div class="card"><h2>Subway Surfers Birlin</h2><img src="icons/sub3.png" data-link="iframe.html?game=/game/berlin.html"></div>
+    <div class="card"><h2>Subway Surfers Buenos Aires</h2><img src="icons/sub4.png" data-link="iframe.html?game=/game/buenos-aires.html"></div>
+    <div class="card"><h2>Subway Surfers Havana</h2><img src="icons/sub5.png" data-link="iframe.html?game=/game/havana.html"></div>
+    <div class="card"><h2>Subway Surfers Houston</h2><img src="icons/sub6.png" data-link="iframe.html?game=/game/houston.html"></div>
+    <div class="card"><h2>Subway Surfers Iceland</h2><img src="icons/sub7.png" data-link="iframe.html?game=/game/iceland.html"></div>
+    <div class="card"><h2>Subway Surfers London</h2><img src="icons/sub8.png" data-link="iframe.html?game=/game/london.html"></div>
+    <div class="card"><h2>Subway Surfers Mexico</h2><img src="icons/sub9.png" data-link="iframe.html?game=/game/mexico.html"></div>
+    <div class="card"><h2>Subway Surfers Miami</h2><img src="icons/sub10.png" data-link="iframe.html?game=/game/surfmiami.html"></div>
+    <div class="card"><h2>Subway Surfers Monaco</h2><img src="icons/sub11.png" data-link="iframe.html?game=/game/monaco.html"></div>
+    <div class="card"><h2>Subway Surfers New Orleans</h2><img src="icons/sub12.png" data-link="iframe.html?game=/game/new-orleans.html"></div>
+    <div class="card"><h2>Subway Surfers San Fransisco</h2><img src="icons/sub13.png" data-link="iframe.html?game=/game/san-francisco.html"></div>
+    <div class="card"><h2>Subway Surfers St. Petersburg</h2><img src="icons/sub14.png" data-link="iframe.html?game=/game/st.-petersburg.html"></div>
+    <div class="card"><h2>Subway Surfers Winter Holiday</h2><img src="icons/sub15.png" data-link="iframe.html?game=/game/winter-holiday.html"></div>
+    <div class="card"><h2>Subway Surfers Zurich</h2><img src="icons/sub16.png" data-link="iframe.html?game=/game/zurich.html"></div>
+    <div class="card"><h2>Learn To Fly</h2><img src="icons/fly.png" data-link="iframe.html?game=/game/fly.html"></div>
+    <div class="card"><h2>Learn To Fly 2</h2><img src="icons/fly2.png" data-link="iframe.html?game=/game/fly2.html"></div>
+    <div class="card"><h2>Learn To Fly 3</h2><img src="icons/fly3.png" data-link="iframe.html?game=/game/fly3.html"></div>
+    <div class="card"><h2>Tall Man Run</h2><img src="icons/tall.png" data-link="iframe.html?game=/game/tall.html"></div>
+    <div class="card"><h2>Mob Control</h2><img src="icons/mob.png" data-link="iframe.html?game=/game/mob.html"></div>
+    <div class="card"><h2>Fruit Ninja</h2><img src="icons/ninja.png" data-link="iframe.html?game=/game/ninja.html"></div>
+    <div class="card"><h2>Gobble</h2><img src="icons/gobble.png" data-link="iframe.html?game=/game/gobble.html"></div>
+    <div class="card"><h2>Merge Run</h2><img src="icons/merge.png" data-link="iframe.html?game=/game/merge.html"></div>
+    <div class="card"><h2>Crazy Cars</h2><img src="icons/crazy.png" data-link="iframe.html?game=/game/crazy.html"></div>
+    <div class="card"><h2>Blackjack</h2><img src="icons/blackjack.png" data-link="iframe.html?game=/game/blackjack.html"></div>
+    <div class="card"><h2>Fork N Sausage</h2><img src="icons/fork.png" data-link="iframe.html?game=/game/fork.html"></div>
+    <div class="card"><h2>Tomb Of The Mask</h2><img src="icons/mask.png" data-link="iframe.html?game=/game/mask.html"></div>
+    <div class="card"><h2>Flick Goal</h2><img src="icons/flick.png" data-link="iframe.html?game=/game/flick.html"></div>
+    <div class="card"><h2>Office Fight</h2><img src="icons/office.png" data-link="iframe.html?game=/game/office.html"></div>
+    <div class="card"><h2>One Piece</h2><img src="icons/onepiece.png" data-link="iframe.html?game=/game/onepiece.html"></div>   
+    <div class="card"><h2>Ball Blast</h2><img src="icons/ball-blast.png" data-link="iframe.html?game=/game/ball-blast.html"></div>
+    <div class="card"><h2>War Regions</h2><img src="icons/war.png" data-link="iframe.html?game=/game/war.html"></div>
+    <div class="card"><h2>Going Balls</h2><img src="icons/going-balls.png" data-link="iframe.html?game=/game/going-balls.html"></div>
+    <div class="card"><h2>Race Master</h2><img src="icons/racemaster.png" data-link="iframe.html?game=/game/racemaster.html"></div>
+    <div class="card"><h2>Slither.io</h2><img src="icons/slither.png" data-link="iframe.html?game=/game/slither.html"></div>
+    <div class="card"><h2>Sandtris</h2><img src="icons/sandtris.png" data-link="iframe.html?game=/game/sandtris.html"></div>
+    <div class="card"><h2>1</h2><img src="icons/1.png" data-link="iframe.html?game=/game/1.html"></div>
+    <div class="card"><h2>Dig Deep</h2><img src="icons/dig.png" data-link="iframe.html?game=/game/dig.html"></div>
+    <div class="card"><h2>Boblox</h2><img src="icons/roblox.png" data-link="iframe.html?game=/game/roblox.html"></div>
+    <div class="card"><h2>They Are Coming</h2><img src="icons/coming.png" data-link="iframe.html?game=/game/coming.html"></div>
+    <div class="card"><h2>Worlds Hardest Game</h2><img src="icons/hardest.png" data-link="iframe.html?game=/game/hardest.html"></div>
+    <div class="card"><h2>Suika Game</h2><img src="icons/melon.png" data-link="iframe.html?game=/game/melon.html"></div>
+    <div class="card"><h2>Nighttime Visitor</h2><img src="icons/visitor.png" data-link="iframe.html?game=/game/visitor.html"></div>
+    <div class="card"><h2>Vex</h2><img src="icons/vex.png" data-link="iframe.html?game=/game/vex.html"></div>
+    <div class="card"><h2>Vex 2</h2><img src="icons/vex2.png" data-link="iframe.html?game=/game/vex2.html"></div>
+    <div class="card"><h2>Vex 3</h2><img src="icons/vex3.png" data-link="iframe.html?game=/game/vex3.html"></div>
+    <div class="card"><h2>Vex 4</h2><img src="icons/vex4.png" data-link="iframe.html?game=/game/vex4.html"></div>
+    <div class="card"><h2>Vex 5</h2><img src="icons/vex5.png" data-link="iframe.html?game=/game/vex5.html"></div>
+    <div class="card"><h2>Vex 6</h2><img src="icons/vex6.png" data-link="iframe.html?game=/game/vex6.html"></div>
+    <div class="card"><h2>Vex 7</h2><img src="icons/vex7.png" data-link="iframe.html?game=/game/vex7.html"></div>
+    <div class="card"><h2>Vex 8</h2><img src="icons/vex8.png" data-link="iframe.html?game=/game/vex8.html"></div>
+    <div class="card"><h2>Just Hit The Button</h2><img src="icons/button.png" data-link="iframe.html?game=/game/button.html"></div>
+    <div class="card"><h2>World box</h2><img src="icons/world-box.png" data-link="iframe.html?game=/game/world-box.html"></div>
+    <div class="card"><h2>Pizza Tower</h2><img src="icons/pizza.png" data-link="iframe.html?game=/game/pizza.html"></div>
+    <div class="card"><h2>Poly Track</h2><img src="icons/poly.png" data-link="iframe.html?game=/game/poly.html"></div>
+    <div class="card"><h2>Draw Joust</h2><img src="icons/draw.png" data-link="iframe.html?game=/game/draw.html"></div>
+    <div class="card"><h2>Drift Boss</h2><img src="icons/drift.png" data-link="iframe.html?game=/game/drift.html"></div>
+    <div class="card"><h2>Pacman: horror (no like actually)</h2><img src="icons/packman.png" data-link="iframe.html?game=/game/pacman.html"></div>
+    <div class="card"><h2>10 Bullets</h2><img src="icons/10.png" data-link="iframe.html?game=/game/10.html"></div>
+    <div class="card"><h2>Age Of War</h2><img src="icons/age.png" data-link="iframe.html?game=/game/age.html"></div>
+    <div class="card"><h2>Meteor Shooter</h2><img src="icons/meteor-shooter.png" data-link="iframe.html?game=/game/meteor-shooter.html"></div>
+    <div class="card"><h2>Drive Mad</h2><img src="icons/drive.png" data-link="iframe.html?game=/game/drive.html"></div>
+    <div class="card"><h2>Run</h2><img src="icons/run.png" data-link="iframe.html?game=/game/run.html"></div>
+    <div class="card"><h2>Run 2</h2><img src="icons/run2.png" data-link="iframe.html?game=/game/run2.html"></div>
+    <div class="card"><h2>Run 3</h2><img src="icons/run3.png" data-link="iframe.html?game=/game/run3.html"></div>
+    <div class="card"><h2>Stickman Climb</h2><img src="icons/stickman.png" data-link="iframe.html?game=/game/stickman.html"></div>
+    <div class="card"><h2>Attack Hole</h2><img src="icons/attack.png" data-link="iframe.html?game=/game/attack.html"></div>
+    <div class="card"><h2>Cookie Clicker</h2><img src="icons/cookie.png" data-link="iframe.html?game=/game/cookie.html"></div>
+    <div class="card"><h2>Sandstone</h2><img src="icons/sandstone.png" data-link="iframe.html?game=/game/sandstone.html"></div>
+  </div>
+    <div id="UBG" style="display: none;">
+      UBGhub early access
+      <div class="grid" id="gameGrid">  
+
+      </div>
+    </div>
+    <div class="card bigtext">
+      <h2>THESE ARE NOT MY PORTS, go to settings, about, credits to see more.
+      bog ported the hollow knight, huge thanks to bog.
+      Email me, join discord, or fill out this form if you want me to add, remove or rearrange the things.  
+      If there are any bugs, please report them to me.
+      btw, undertale may be removed due to copyright stuff
+      keep in mind i can only do so much, 
+      so if your request does not show up its because i haven't added it yet, 
+      or i can't. if you want to know, email demonproxy@outlook.com
+      Please note that if you have any copyright concerns or questions regarding content on this site, we encourage you to contact us directly before taking any further action. We are committed to resolving any issues promptly and transparently. Please do not attempt to remove or report content without contacting us first.</h2>
+      <img src="image/forms.png" data-link="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__5uznCxUOUc1WDBDMUcyMTVPUkg4RUhLTTROVTZHUC4u" data-target="_blank">
+    </div>
+  <script>
+    const gameGrid = document.getElementById("gameGrid");
+    const toggleBtn = document.getElementById("toggleOrderBtn");
+    const gameCount = document.getElementById("gameCount");
+    const searchInput = document.getElementById("searchInput");
+
+    let orderMode = "trending"; 
+    const originalCards = [...gameGrid.children]; 
+
+    function updateCount() {
+      
+      const visibleCards = [...gameGrid.children].filter(c => !c.dataset.placeholder && c.style.display !== "none");
+      gameCount.textContent = visibleCards.length;
+    }
+
+    function sortCards() {
+      if (orderMode === "trending") {
+        
+        const newChildren = [];
+        originalCards.forEach(orig => {
+          if (orig && orig.parentElement === gameGrid) {
+            newChildren.push(orig);
+          }
+        });
+        const rest = [...gameGrid.children].filter(c => !newChildren.includes(c));
+        rest.forEach(c => newChildren.push(c));
+        newChildren.forEach(c => gameGrid.appendChild(c));
+      } else {
+        
+        const children = [...gameGrid.children];
+        const nonPlaceholders = children.filter(c => !c.dataset.placeholder);
+
+        const sortedNonPlaceholder = nonPlaceholders.slice().sort((a, b) => {
+          const ta = a.querySelector("h2") ? a.querySelector("h2").textContent : "";
+          const tb = b.querySelector("h2") ? b.querySelector("h2").textContent : "";
+          return ta.localeCompare(tb);
+        });
+
+        const rebuilt = [];
+        let idxSorted = 0;
+        children.forEach(child => {
+          if (child.dataset.placeholder) {
+            rebuilt.push(child);
+          } else {
+            rebuilt.push(sortedNonPlaceholder[idxSorted++] || child);
+          }
+        });
+        while (idxSorted < sortedNonPlaceholder.length) {
+          rebuilt.push(sortedNonPlaceholder[idxSorted++]);
+        }
+        rebuilt.forEach(c => gameGrid.appendChild(c));
+      }
+      updateCount();
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      orderMode = orderMode === "trending" ? "alpha" : "trending";
+      toggleBtn.textContent = "Sort: " + (orderMode === "trending" ? "Trending" : "A → Z");
+      sortCards();
+    });
+
+    searchInput.addEventListener("input", () => {
+      const term = searchInput.value.toLowerCase().trim();
+
+      [...gameGrid.children].forEach(card => {
+        
+        if (card.dataset.placeholder) {
+          card.style.display = "";
+          return;
+        }
+
+        const title = (card.querySelector("h2") ? card.querySelector("h2").textContent : "").toLowerCase();
+
+        if (term === "#trending") {
+          card.style.display = card.classList.contains("trending") ? "" : "none";
+        } else if (term === "#new") {
+          card.style.display = card.classList.contains("new") ? "" : "none";
+        } else {
+          card.style.display = title.includes(term) ? "" : "none";
+        }
+      });
+
+      updateCount();
+    });
+
+
+    updateCount();
+
+    function shatterCard(card, url, options = {}) {
+      const rows = options.rows || 6;
+      const cols = options.cols || 6;
+      const durationMs = options.durationMs || 700;
+      const target = options.target || null;
+
+      const rect = card.getBoundingClientRect();
+      const pieceWidth = rect.width / cols;
+      const pieceHeight = rect.height / rows;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'shatter-overlay';
+      overlay.style.left = rect.left + 'px';
+      overlay.style.top = rect.top + 'px';
+      overlay.style.width = rect.width + 'px';
+      overlay.style.height = rect.height + 'px';
+      overlay.style.position = 'fixed';
+      overlay.style.pointerEvents = 'none';
+      document.body.appendChild(overlay);
+
+
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const piece = document.createElement('div');
+          piece.className = 'shatter-piece';
+          piece.style.left = (x * pieceWidth) + 'px';
+          piece.style.top = (y * pieceHeight) + 'px';
+          piece.style.width = Math.ceil(pieceWidth) + 'px';
+          piece.style.height = Math.ceil(pieceHeight) + 'px';
+          piece.style.opacity = '1';
+          piece.style.zIndex = '9999';
+
+          const clone = card.cloneNode(true);
+          clone.classList.add('card-clone');
+          clone.style.margin = '0';
+          clone.style.left = (-x * pieceWidth) + 'px';
+          clone.style.top = (-y * pieceHeight) + 'px';
+          clone.style.width = rect.width + 'px';
+          clone.style.height = rect.height + 'px';
+          clone.style.transform = 'none';
+          clone.style.transition = 'none';
+          Array.from(clone.querySelectorAll('*')).forEach(el => { el.style.pointerEvents = 'none'; });
+
+          piece.appendChild(clone);
+          overlay.appendChild(piece);
+        }
+      }
+
+
+      const placeholder = document.createElement('div');
+      placeholder.className = 'card.empty';
+      placeholder.dataset.placeholder = 'true';
+
+      placeholder.style.minHeight = rect.height + 'px';
+
+
+      const idx = originalCards.indexOf(card);
+      if (idx !== -1) {
+        originalCards[idx] = placeholder;
+      }
+      card.parentNode.replaceChild(placeholder, card);
+
+      requestAnimationFrame(() => {
+        const pieces = Array.from(overlay.children);
+        pieces.forEach(piece => {
+          const px = parseFloat(piece.style.left) + piece.offsetWidth / 2 - rect.width / 2;
+          const py = parseFloat(piece.style.top) + piece.offsetHeight / 2 - rect.height / 2;
+          const angle = Math.atan2(py, px);
+          const spread = 140 + Math.random() * 220;
+          const dx = Math.cos(angle) * spread * (0.6 + Math.random()*0.8);
+          const dy = Math.sin(angle) * spread * (0.6 + Math.random()*0.8) + (Math.random()*80 - 40);
+          const rz = (Math.random() - 0.5) * 720;
+
+          piece.style.transition = `transform ${durationMs}ms cubic-bezier(.13,.8,.26,1), opacity ${durationMs}ms ease-out`;
+          piece.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rz}deg)`;
+          piece.style.opacity = '0';
+        });
+      });
+
+      updateCount(); 
+
+      setTimeout(() => {
+        overlay.remove();
+        if (target === '_blank') {
+          window.open(url, '_blank');
+        } else {
+          window.location.href = url;
+        }
+      }, durationMs + 20);
+    }
+
+    
+    function attachShatterHandlersToCards() {
+      document.querySelectorAll('.card').forEach(card => {
+        
+        if (card.dataset.placeholder) return;
+
+        // ensure we don't attach twice
+        if (card._shatterAttached) return;
+        card._shatterAttached = true;
+
+        card.addEventListener('click', (e) => {
+          // ignore clicks originating from placeholders or if already a placeholder
+          if (card.dataset.placeholder) return;
+
+          // find url preference: card's data-link -> image[data-link]
+          const cardLink = card.getAttribute('data-link');
+          const img = card.querySelector('img[data-link]');
+          const imgLink = img ? img.getAttribute('data-link') : null;
+          const target = img ? (img.getAttribute('data-target') || null) : null;
+
+          const url = cardLink || imgLink;
+          if (!url) return; // nothing to navigate to
+
+          // prevent default navigation behavior (if any)
+          e.preventDefault();
+
+          // shatter the whole card and then navigate
+          shatterCard(card, url, { rows: 7, cols: 8, durationMs: 820, target: target });
+        }, {passive:false});
+      });
+    }
+
+    attachShatterHandlersToCards();
+
+    // ---------- 3D CARD EFFECT (entire card with outline, tag, glow, image & title all moving together)
+    //   + image pop + mouse shine (shine placed under the image and text sits above the image)
+    (function setup3DEffectOnCard() {
+      const MAX_ROTATE = 15;     // max tilt in degrees
+      const POP_Z = 42;         // forward translation in px (card)
+      const SCALE = 1.05;       // scale on hover
+      const IMG_POP_MAX = 22;   // how far the image pops out relative to card (px)
+      const IMG_SCALE_MAX = 1.07; // max image scale at pointer proximity
+      const SHINE_OPACITY = 0.28; // shine strength
+
+      const cards = Array.from(document.querySelectorAll('.card')).filter(c => !c.dataset.placeholder);
+
+      cards.forEach(card => {
+        // create optional shine overlay but don't change other existing structure
+        let shine = card.querySelector('.card__shine');
+        if (!shine) {
+          shine = document.createElement('div');
+          shine.className = 'card__shine';
+          // minimal inline styling so it appears & follows cursor; CSS provides the rest
+          card.style.position = card.style.position || 'relative';
+          card.appendChild(shine);
+        }
+
+        // grab the image inside (if any)
+        const img = card.querySelector('img');
+
+        let raf = null;
+
+        function handleMove(e) {
+          const ev = e.touches ? e.touches[0] : e;
+          const rect = card.getBoundingClientRect();
+          const x = ev.clientX - rect.left;
+          const y = ev.clientY - rect.top;
+          const midX = rect.width / 2;
+          const midY = rect.height / 2;
+
+          // normalized range [-1, 1]
+          const nx = (x - midX) / midX;
+          const ny = (y - midY) / midY;
+
+          const rotY = nx * MAX_ROTATE;
+          const rotX = -ny * MAX_ROTATE;
+
+          // compute dynamic popZ so it feels responsive for the card
+          const popZ = POP_Z * (0.6 + (Math.abs(nx) + Math.abs(ny)) * 0.2);
+
+          // image pop scaled by pointer distance (so it "pops out a bit")
+          const imgPop = IMG_POP_MAX * (0.55 + (Math.abs(nx) + Math.abs(ny)) * 0.45); // between ~12 and IMG_POP_MAX
+          const imgScale = 1 + (IMG_SCALE_MAX - 1) * (0.5 + (Math.abs(nx) + Math.abs(ny)) / 2); // subtle scale
+
+          // shine position in percent for radial gradient
+          const shineX = (x / rect.width) * 100;
+          const shineY = (y / rect.height) * 100;
+
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            // apply transform directly to entire card so outline, tag, image, title all move together
+            card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(${popZ}px) scale(${SCALE})`;
+
+            // update shine (it will appear under the image due to z-index)
+            shine.style.opacity = '1';
+            shine.style.background = `radial-gradient(circle at ${shineX}% ${shineY}%, rgba(255,255,255,${SHINE_OPACITY}) 0%, transparent 55%)`;
+
+            // if there's an image, pop it out relative to card (card has transform-style preserve-3d)
+            if (img) {
+              // apply transform (no colored glow)
+              img.style.transform = `translateZ(${imgPop}px) scale(${imgScale})`;
+              // ensure no inline colored box-shadow persists (leave base CSS shadow)
+              img.style.boxShadow = '';
+            }
+          });
+        }
+
+        function handleEnter() {
+          card.style.transition = 'transform 200ms cubic-bezier(.03,.98,.52,.99)';
+          if (shine) shine.style.transition = 'opacity 160ms ease, background 120ms linear';
+          if (img) {
+            img.style.transition = 'transform 220ms cubic-bezier(.02,.9,.2,1), box-shadow 220ms ease';
+          }
+        }
+
+        function handleLeave() {
+          if (raf) cancelAnimationFrame(raf);
+          card.style.transition = 'transform 480ms cubic-bezier(.2,.9,.3,1)';
+          card.style.transform = '';
+          if (shine) shine.style.opacity = '0';
+          if (img) {
+            // reset image transform & shadow to base (the CSS rules provide base shadow)
+            img.style.transform = '';
+            img.style.boxShadow = '';
+          }
+        }
+
+        // pointer events
+        card.addEventListener('pointermove', handleMove);
+        card.addEventListener('pointerenter', handleEnter);
+        card.addEventListener('pointerleave', handleLeave);
+
+        // touch support
+        card.addEventListener('touchstart', (ev) => { handleEnter(); handleMove(ev.touches[0]); }, {passive:true});
+        card.addEventListener('touchmove', (ev) => handleMove(ev.touches[0]), {passive:true});
+        card.addEventListener('touchend', () => { handleLeave(); }, {passive:true});
+      });
+    })();
+
+    // If you dynamically add cards later, call attachShatterHandlersToCards() and re-run wrapper logic as needed.
+  </script>
+</body>
+</html>

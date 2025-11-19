@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ65CLYL9R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-VJ65CLYL9R');
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEMON</title>
+
+  <link id="theme-stylesheet" rel="stylesheet" href="style.css" />
+  <script src="notification.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="https://www.freeiconspng.com/thumbs/gaming-logo/cool-black-gaming-logo--bad-character-png-free-download-4.png" />
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const user = localStorage.getItem("username");
+      if (user === "UBGgoat") {
+        const el = document.getElementById("UBG");
+        if (el) el.style.display = "inline-block";
+      }
+    });
+
+    const savedTheme = localStorage.getItem("theme") || "style.css";
+    if (savedTheme !== "custom") {
+      const ts = document.getElementById("theme-stylesheet");
+      if (ts) ts.href = savedTheme;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const bannedUsers = ["change"]; // Add more usernames here
+      const username = localStorage.getItem("username");
+
+      if (username && bannedUsers.includes(username.toLowerCase())) {
+        window.location.href = "banned.html";
+      }
+    });
+  </script>
+
+  <style>
+    /* --------- Atmosphere: dark, gritty, red accents --------- */
+    :root {
+      --bg-1: #050505;
+      --bg-2: #0b0608;
+      --accent-red: #ff1a1a;
+      --deep-red: #6e0000;
+      --muted: #bfbfbf;
+      --card-bg: rgba(255,255,255,0.02);
+    }
+
+    html,body { height:100%; margin:0; padding:0; }
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(130,0,0,0.06), transparent 8%),
+        radial-gradient(700px 300px at 90% 90%, rgba(60,0,0,0.04), transparent 8%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      color: #eee;
+      -webkit-font-smoothing:antialiased;
+      position:relative;
+      padding:18px;
+      overflow-y:auto;
+    }
+
+    /* grain / static overlay to make it nasty */
+    body::before {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 2px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0 1px, transparent 1px 3px);
+      mix-blend-mode: overlay;
+      opacity: 0.6;
+    }
+
+    /* subtle vignette */
+    body::after {
+      content:"";
+      position: fixed;
+      inset: 0;
+      z-index: 51;
+      pointer-events: none;
+      background: radial-gradient(60% 60% at 50% 50%, transparent 30%, rgba(0,0,0,0.65) 75%);
+    }
+
+    /* header & controls */
+    .back-btn, .filter-bar, .filter-btn, #toggleOrderBtn {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .controls {
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+    }
+
+    .back-btn, .filter-btn, #toggleOrderBtn {
+      background: linear-gradient(180deg, rgba(20,0,0,0.6), rgba(0,0,0,0.8));
+      color: #fff;
+      border: 1px solid rgba(255,10,10,0.14);
+      padding: 8px 12px;
+      border-radius:8px;
+      cursor: pointer;
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .back-btn:hover, .filter-btn:hover, #toggleOrderBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255,10,10,0.07);
+    }
+
+    .h2 {
+      margin-top: 6px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #ff6b6b;
+      text-shadow: 0 2px 18px rgba(255,80,80,0.08), 0 0 36px rgba(120,0,0,0.04);
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 500px;
+      margin: 8px 0 18px 0;
+      padding: 0 10px;
+    }
+
+    .search-form input[type="text"] {
+      flex-grow: 1;
+      padding: 12px 15px;
+      font-size: 1em;
+      border-radius: 10px;
+      font-family: 'Orbitron', sans-serif;
+      border: 1px solid rgba(255,10,10,0.06);
+      outline: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      color: #eee;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      padding: 10px;
+    }
+
+    /* -------- Card: darker, cracked/rusted border, red rim on hover -------- */
+    .card {
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.018), rgba(0,0,0,0.02));
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 -2px 8px rgba(0,0,0,0.35);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      will-change: transform;
+      transition: transform 420ms cubic-bezier(.03,.98,.52,.99), box-shadow 260ms;
+      min-height: 180px;
+      overflow: visible;
+      isolation: isolate;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+
+    /* slight 'crack' border - subtle */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow: inset 0 0 28px rgba(120,0,0,0.02);
+      mix-blend-mode: multiply;
+    }
+
+    .card:hover {
+      box-shadow: 0 18px 48px rgba(0,0,0,0.8), 0 6px 32px rgba(120,0,0,0.08);
+      border: 1px solid rgba(255,20,20,0.12);
+    }
+
+    .card h2 {
+      margin: 8px 0 12px 0;
+      font-size: 14px;
+      text-align: center;
+      color: #ff6b6b;
+      text-shadow: 0 2px 8px rgba(120,0,0,0.2);
+      pointer-events: none;
+      user-select: none;
+      z-index: 5;
+      transform-style: preserve-3d;
+      transition: color .22s;
+      animation: slowFlicker 6s infinite;
+    }
+
+    /* subdued image; on hover it becomes sharper and slightly tinted */
+    .card img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 420ms cubic-bezier(.03,.98,.52,.99), filter 300ms, box-shadow 300ms;
+      filter: grayscale(45%) contrast(95%) brightness(90%) saturate(60%);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+      background: rgba(0,0,0,0.03);
+      z-index: 4;
+    }
+
+    .card:hover img {
+      filter: grayscale(0%) contrast(110%) brightness(100%) saturate(110%);
+      transform: translateZ(18px) scale(1.05);
+      box-shadow: 0 22px 48px rgba(0,0,0,0.7), 0 6px 24px rgba(120,0,0,0.12);
+    }
+
+    @keyframes slowFlicker {
+      0%, 6%, 100% { opacity:1; text-shadow: 0 2px 8px rgba(120,0,0,0.18); }
+      4% { opacity:.18; text-shadow: none; }
+      50% { opacity: .92; }
+      80% { opacity: .98; }
+    }
+
+    /* badge (only one shown now) */
+    .badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      z-index: 60;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      pointer-events: none;
+      transform-origin: center;
+    }
+
+    .badge.disturbing {
+      background: linear-gradient(180deg, var(--accent-red), var(--deep-red));
+      color: #fff;
+      border: 1px solid rgba(0,0,0,0.35);
+      animation: bloodPulse 1.1s infinite alternate;
+      text-shadow: 0 0 8px rgba(0,0,0,0.6);
+    }
+    @keyframes bloodPulse {
+      0% { transform: translateY(0) scale(1); box-shadow: 0 6px 18px rgba(120,0,0,0.25); }
+      100% { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 30px rgba(120,0,0,0.4); }
+    }
+
+    .badge.scariest {
+      background: linear-gradient(180deg,#ffb84d,#ff6a00);
+      color:#111;
+      animation: glowSlow 1.6s infinite alternate;
+    }
+
+    .badge.trending {
+      background: linear-gradient(90deg,#ff0055,#ff9900);
+      color:#fff;
+      animation: pulseTrend 1.4s infinite alternate;
+    }
+    @keyframes pulseTrend {
+      0% { transform: scale(1); box-shadow: 0 6px 18px rgba(255,0,85,0.09);}
+      100% { transform: scale(1.06); box-shadow: 0 12px 30px rgba(255,153,0,0.12);}
+    }
+
+    .badge.new {
+      background: linear-gradient(90deg,#00ff7a,#00c853);
+      color:#021;
+    }
+
+    @keyframes glowSlow {
+      0% { box-shadow: 0 6px 14px rgba(255,160,0,0.08); transform: scale(1); }
+      100% { box-shadow: 0 16px 36px rgba(255,100,0,0.12); transform: scale(1.03); }
+    }
+
+    /* placeholders and shatter */
+    .shatter-overlay { position: fixed; left:0; top:0; pointer-events:none; z-index:9999; }
+    .shatter-piece { position: absolute; overflow: hidden; will-change: transform, opacity; backface-visibility: hidden; }
+    .shatter-piece .card-clone { position: absolute; left:0; top:0; transform-origin: 0 0; pointer-events:none; user-select:none; }
+
+    .card.empty {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      pointer-events: none;
+      color: transparent;
+      min-height: 180px;
+    }
+
+    /* responsive */
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+
+<body>
+  <div class="controls">
+    <button onclick="location.href='demon.html'" class="back-btn">Back</button>
+    <button onclick="window.open('https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__5uznCxUOUc1WDBDMUcyMTVPUkg4RUhLTTROVTZHUC4u', '_blank')">Game Forms</button>
+    <button id="toggleOrderBtn">Sort: Scariest</button>
+  </div>
+
+  <div class="h2">Total: <span id="gameCount"></span></div>
+
+  <form class="search-form" onsubmit="return false;">
+    <input type="text" id="searchInput" placeholder="Search...">
+  </form>
+
+  <div class="filter-bar" style="text-align:center; margin-bottom:12px;">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="trending">Trending</button>
+    <button class="filter-btn" data-filter="disturbing">Disturbing</button>
+  </div>
+
+<div class="grid" id="gameGrid">
+  <div class="card disturbing"><h2>Sonic.EXE</h2><img src="icons/sonic.exe.png" data-link="iframe.html?game=/game/sonic.exe.html"></div>
+  <div class="card disturbing"><h2>Slender</h2><img src="icons/slender.png" data-link="iframe.html?game=/game/slender.html"></div>
+  <div class="card disturbing"><h2>FNAF 4</h2><img src="icons/fnaf4.png" data-link="iframe.html?game=/game/fnaf4.html"></div>
+  <div class="card disturbing"><h2>The Deepest Sleep</h2><img src="icons/sleep.png" data-link="iframe.html?game=/game/sleep.html"></div>
+
+  <div class="card scariest"><h2>FNAF 3</h2><img src="icons/fnaf3.png" data-link="iframe.html?game=/game/fnaf3.html"></div>
+  <div class="card scariest"><h2>FNAF</h2><img src="icons/fnaf.png" data-link="iframe.html?game=/game/fnaf.html"></div>
+  <div class="card scariest"><h2>FNAF 2</h2><img src="icons/fnaf2.png" data-link="iframe.html?game=/game/fnaf2.html"></div>
+  <div class="card scariest"><h2>FNAF Holloween</h2><img src="icons/fnafholloween.png" data-link="iframe.html?game=/game/fnafholloween.html"></div>
+  <div class="card scariest"><h2>Bendy And The Ink Machine</h2><img src="icons/bendy.png" data-link="iframe.html?game=/game/bendy.html"></div>
+
+  <div class="card"><h2>Granny 3</h2><img src="icons/granny3.png" data-link="iframe.html?game=/game/granny3.html"></div>
+  <div class="card"><h2>Granny 2</h2><img src="icons/granny2.png" data-link="iframe.html?game=/game/granny2.html"></div>
+  <div class="card"><h2>Granny</h2><img src="icons/granny.png" data-link="iframe.html?game=/game/granny.html"></div>
+  <div class="card scariest"><h2>Backrooms</h2><img src="icons/backrooms.png" data-link="iframe.html?game=/game/backrooms.html"></div>
+  <div class="card disturbing"><h2>Nighttime Visitor</h2><img src="icons/visitor.png" data-link="iframe.html?game=/game/visitor.html"></div>
+
+  <div class="card new"><h2>FNAF Sister Location</h2><img src="icons/fnafsis.png" data-link="iframe.html?game=/game/fnafsis.html"></div>
+  <div class="card new"><h2>FNAF Pizzaria Simulator</h2><img src="icons/fnafpizza.png" data-link="iframe.html?game=/game/fnafpizza.html"></div>
+  <div class="card new"><h2>FNAF Ultamate Custom Night</h2><img src="icons/fnafucn.png" data-link="iframe.html?game=/game/fnafucn.html"></div>
+  <div class="card disterbing"><h2>Bad Parenting</h2><img src="icons/bad.png" data-link="iframe.html?game=/game/bad.html"></div>
+  <div class="card disturbing"><h2>Don't Escape 3</h2><img src="icons/dont3.png" data-link="iframe.html?game=/game/dont3.html"></div>
+  <div class="card disturbing"><h2>Don't Escape 2</h2><img src="icons/dont2.png" data-link="iframe.html?game=/game/dont2.html"></div>
+  <div class="card disturbing"><h2>Don't Escape</h2><img src="icons/dont.png" data-link="iframe.html?game=/game/dont.html"></div>
+  <div class="card disturbing"><h2>They Are Coming</h2><img src="icons/coming.png" data-link="iframe.html?game=/game/coming.html"></div>
+
+  <div class="card scariest"><h2>Thats Not My Neighbor</h2><img src="icons/thats.png" data-link="iframe.html?game=/game/thats/index.html"></div>
+  <div class="card disturbing"><h2>The Deadseat</h2><img src="icons/deadseat.png" data-link="iframe.html?game=/game/deadseat.html"></div>
+  <div class="card trending"><h2>Fears To Fandom</h2><img src="icons/ftf.png" data-link="iframe.html?game=/game/ftf.html"></div>
+
+  <div class="card"><h2>Granny Online</h2><img src="icons/granny.png" data-link="iframe.html?game=/game/grannyonline.html"></div>
+  <div class="card new"><h2>Fallout</h2><img src="icons/fallout.png" data-link="iframe.html?game=/game/fallout.html"></div>
+  <div class="card"><h2>Baldi's Basics</h2><img src="icons/baldy.png" data-link="iframe.html?game=/game/baldy.html"></div>
+  <div class="card disturbing"><h2>Pacman: horror (no like actually)</h2><img src="icons/packman.png" data-link="iframe.html?game=/game/pacman.html"></div>
+  <div class="card new"><h2>We Become What We Behold</h2><img src="icons/become.png" data-link="iframe.html?game=/game/become.html"></div>
+  <div class="card new"><h2>FNAF world</h2><img src="icons/fnafworld.png" data-link="iframe.html?game=/game/fnafworld.html"></div>
+</div>
+
+
+
+
+  <div class="card bigtext" style="margin-top:18px;">
+    <h2 style="color:#ff9b9b">IF YOU SCARE YOURSELF OR SEE SMTH DRAMATISING FOR YOU, YOU CLICKED ON THE GAME, YOUR FAULT!!!</h2>
+    <img src="image/forms.png" data-link="https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__5uznCxUOUc1WDBDMUcyMTVPUkg4RUhLTTROVTZHUC4u" data-target="_blank" style="width:140px; height:auto; margin-top:10px;">
+  </div>
+
+<script>
+  // ---------- ordering + search + filter code ----------
+  const gameGrid = document.getElementById("gameGrid");
+  const toggleBtn = document.getElementById("toggleOrderBtn");
+  const gameCount = document.getElementById("gameCount");
+  const searchInput = document.getElementById("searchInput");
+  const filterButtons = document.querySelectorAll('.filter-btn');
+
+  let orderMode = "scariest"; // default
+  const originalCards = [...gameGrid.children]; // preserve original order
+
+  function updateCount() {
+    const visibleCards = [...gameGrid.children].filter(c => !c.dataset.placeholder && c.style.display !== "none" && !c.classList.contains('bigtext'));
+    gameCount.textContent = visibleCards.length;
+  }
+
+  function sortCards() {
+    if (orderMode === "scariest") {
+      const newChildren = [];
+      originalCards.forEach(orig => {
+        if (orig && orig.parentElement === gameGrid) newChildren.push(orig);
+      });
+      const rest = [...gameGrid.children].filter(c => !newChildren.includes(c));
+      rest.forEach(c => newChildren.push(c));
+      newChildren.forEach(c => gameGrid.appendChild(c));
+    } else {
+      const children = [...gameGrid.children];
+      const nonPlaceholders = children.filter(c => !c.dataset.placeholder && !c.classList.contains('bigtext'));
+      const sortedNonPlaceholder = nonPlaceholders.slice().sort((a,b) => {
+        const ta = a.querySelector("h2") ? a.querySelector("h2").textContent : "";
+        const tb = b.querySelector("h2") ? b.querySelector("h2").textContent : "";
+        return ta.localeCompare(tb);
+      });
+      const rebuilt = []; let idxSorted = 0;
+      children.forEach(child => {
+        if (child.dataset.placeholder || child.classList.contains('bigtext')) rebuilt.push(child);
+        else rebuilt.push(sortedNonPlaceholder[idxSorted++] || child);
+      });
+      while (idxSorted < sortedNonPlaceholder.length) rebuilt.push(sortedNonPlaceholder[idxSorted++]);
+      rebuilt.forEach(c => gameGrid.appendChild(c));
+    }
+    updateCount();
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    orderMode = orderMode === "scariest" ? "alpha" : "scariest";
+    toggleBtn.textContent = "Sort: " + (orderMode === "scariest" ? "Scariest" : "A → Z");
+    sortCards();
+  });
+
+  // ---------- filters ----------
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      applyFilterAndSearch(filter, searchInput.value.trim().toLowerCase());
+    });
+  });
+
+  function applyFilterAndSearch(filter = 'all', term = '') {
+    const allCards = [...gameGrid.children].filter(c => !c.classList.contains('bigtext'));
+    allCards.forEach(card => {
+      if (card.dataset.placeholder) { card.style.display = ''; return; }
+      let passesFilter = (filter === 'all') ||
+                         (filter === 'trending' && card.classList.contains('trending')) ||
+                         (filter === 'disturbing' && card.classList.contains('disturbing'));
+      if (!passesFilter) { card.style.display = 'none'; return; }
+
+      const title = (card.querySelector("h2") ? card.querySelector("h2").textContent : "").toLowerCase();
+
+      if (term === "#scariest") card.style.display = card.classList.contains("scariest") ? "" : "none";
+      else if (term === "#new") card.style.display = card.classList.contains("new") ? "" : "none";
+      else if (term === "#trending") card.style.display = card.classList.contains("trending") ? "" : "none";
+      else if (term === "#disturbing") card.style.display = card.classList.contains("disturbing") ? "" : "none";
+      else if (term === "") card.style.display = "";
+      else card.style.display = title.includes(term) ? "" : "none";
+    });
+    updateCount();
+  }
+
+  searchInput.addEventListener("input", () => {
+    const term = searchInput.value.toLowerCase().trim();
+    const activeFilterBtn = document.querySelector('.filter-btn.active');
+    const filter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+    applyFilterAndSearch(filter, term);
+  });
+
+  // ---------- SINGLE-BADGE LOGIC (priority) ----------
+  function createSingleBadges() {
+    const priority = ['disturbing','scariest','trending','new'];
+    document.querySelectorAll('.grid .card').forEach(card => {
+      const existing = card.querySelector('.badge');
+      if (existing) existing.remove();
+
+      // find highest priority class that card has
+      let chosen = null;
+      for (let cls of priority) {
+        if (card.classList.contains(cls)) { chosen = cls; break; }
+      }
+
+      if (chosen) {
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + chosen;
+        badge.textContent = chosen.toUpperCase();
+        card.appendChild(badge);
+      }
+    });
+  }
+
+  // ---------- SHATTER EFFECT ----------
+  function shatterCard(card, url, options = {}) {
+    const rows = options.rows || 6;
+    const cols = options.cols || 6;
+    const durationMs = options.durationMs || 700;
+    const target = options.target || null;
+
+    const rect = card.getBoundingClientRect();
+    const pieceWidth = rect.width / cols;
+    const pieceHeight = rect.height / rows;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'shatter-overlay';
+    overlay.style.left = rect.left + 'px';
+    overlay.style.top = rect.top + 'px';
+    overlay.style.width = rect.width + 'px';
+    overlay.style.height = rect.height + 'px';
+    overlay.style.position = 'fixed';
+    overlay.style.pointerEvents = 'none';
+    document.body.appendChild(overlay);
+
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const piece = document.createElement('div');
+        piece.className = 'shatter-piece';
+        piece.style.left = (x * pieceWidth) + 'px';
+        piece.style.top = (y * pieceHeight) + 'px';
+        piece.style.width = Math.ceil(pieceWidth) + 'px';
+        piece.style.height = Math.ceil(pieceHeight) + 'px';
+        piece.style.opacity = '1';
+        piece.style.zIndex = '9999';
+
+        const clone = card.cloneNode(true);
+        clone.classList.add('card-clone');
+        clone.style.margin = '0';
+        clone.style.left = (-x * pieceWidth) + 'px';
+        clone.style.top = (-y * pieceHeight) + 'px';
+        clone.style.width = rect.width + 'px';
+        clone.style.height = rect.height + 'px';
+        clone.style.transform = 'none';
+        clone.style.transition = 'none';
+        Array.from(clone.querySelectorAll('*')).forEach(el => { el.style.pointerEvents = 'none'; });
+
+        piece.appendChild(clone);
+        overlay.appendChild(piece);
+      }
+    }
+
+    const placeholder = document.createElement('div');
+    placeholder.className = 'card empty';
+    placeholder.dataset.placeholder = 'true';
+    placeholder.style.minHeight = rect.height + 'px';
+
+    const idx = originalCards.indexOf(card);
+    if (idx !== -1) originalCards[idx] = placeholder;
+    card.parentNode.replaceChild(placeholder, card);
+
+    requestAnimationFrame(() => {
+      const pieces = Array.from(overlay.children);
+      pieces.forEach(piece => {
+        const px = parseFloat(piece.style.left) + piece.offsetWidth / 2 - rect.width / 2;
+        const py = parseFloat(piece.style.top) + piece.offsetHeight / 2 - rect.height / 2;
+        const angle = Math.atan2(py, px);
+        const spread = 140 + Math.random() * 220;
+        const dx = Math.cos(angle) * spread * (0.6 + Math.random()*0.8);
+        const dy = Math.sin(angle) * spread * (0.6 + Math.random()*0.8) + (Math.random()*80 - 40);
+        const rz = (Math.random() - 0.5) * 720;
+
+        piece.style.transition = `transform ${durationMs}ms cubic-bezier(.13,.8,.26,1), opacity ${durationMs}ms ease-out`;
+        piece.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rz}deg)`;
+        piece.style.opacity = '0';
+      });
+    });
+
+    updateCount();
+
+    setTimeout(() => {
+      overlay.remove();
+      if (target === '_blank') window.open(url, '_blank');
+      else window.location.href = url;
+    }, durationMs + 20);
+  }
+
+  function attachShatterHandlersToCards() {
+    document.querySelectorAll('.card').forEach(card => {
+      if (card.dataset.placeholder) return;
+      if (card._shatterAttached) return;
+      card._shatterAttached = true;
+
+      card.addEventListener('click', (e) => {
+        if (card.dataset.placeholder) return;
+        const cardLink = card.getAttribute('data-link');
+        const img = card.querySelector('img[data-link]');
+        const imgLink = img ? img.getAttribute('data-link') : null;
+        const target = img ? (img.getAttribute('data-target') || null) : null;
+        const url = cardLink || imgLink;
+        if (!url) return;
+        e.preventDefault();
+        shatterCard(card, url, { rows: 7, cols: 8, durationMs: 820, target: target });
+      }, {passive:false});
+    });
+  }
+
+  // ---------- 3D CARD EFFECT ----------
+  (function setup3DEffectOnCard() {
+    const MAX_ROTATE = 15;
+    const POP_Z = 42;
+    const SCALE = 1.05;
+    const IMG_POP_MAX = 22;
+    const IMG_SCALE_MAX = 1.07;
+    const SHINE_OPACITY = 0.28;
+
+    const cards = () => Array.from(document.querySelectorAll('.card')).filter(c => !c.dataset.placeholder);
+
+    function bind() {
+      cards().forEach(card => {
+        if (card._3dBound) return;
+        card._3dBound = true;
+
+        let shine = card.querySelector('.card__shine');
+        if (!shine) {
+          shine = document.createElement('div');
+          shine.className = 'card__shine';
+          card.style.position = card.style.position || 'relative';
+          card.appendChild(shine);
+        }
+        const img = card.querySelector('img');
+
+        let raf = null;
+
+        function handleMove(e) {
+          const ev = e.touches ? e.touches[0] : e;
+          const rect = card.getBoundingClientRect();
+          const x = ev.clientX - rect.left;
+          const y = ev.clientY - rect.top;
+          const midX = rect.width / 2;
+          const midY = rect.height / 2;
+
+          const nx = (x - midX) / midX;
+          const ny = (y - midY) / midY;
+
+          const rotY = nx * MAX_ROTATE;
+          const rotX = -ny * MAX_ROTATE;
+
+          const popZ = POP_Z * (0.6 + (Math.abs(nx) + Math.abs(ny)) * 0.2);
+
+          const imgPop = IMG_POP_MAX * (0.55 + (Math.abs(nx) + Math.abs(ny)) * 0.45);
+          const imgScale = 1 + (IMG_SCALE_MAX - 1) * (0.5 + (Math.abs(nx) + Math.abs(ny)) / 2);
+
+          const shineX = (x / rect.width) * 100;
+          const shineY = (y / rect.height) * 100;
+
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(${popZ}px) scale(${SCALE})`;
+            shine.style.opacity = '1';
+            shine.style.background = `radial-gradient(circle at ${shineX}% ${shineY}%, rgba(255,255,255,${SHINE_OPACITY}) 0%, transparent 55%)`;
+
+            if (img) {
+              img.style.transform = `translateZ(${imgPop}px) scale(${imgScale})`;
+              img.style.boxShadow = '';
+            }
+          });
+        }
+
+        function handleEnter() {
+          card.style.transition = 'transform 200ms cubic-bezier(.03,.98,.52,.99)';
+          if (shine) shine.style.transition = 'opacity 160ms ease, background 120ms linear';
+          if (img) img.style.transition = 'transform 220ms cubic-bezier(.02,.9,.2,1), box-shadow 220ms ease';
+        }
+
+        function handleLeave() {
+          if (raf) cancelAnimationFrame(raf);
+          card.style.transition = 'transform 480ms cubic-bezier(.2,.9,.3,1)';
+          card.style.transform = '';
+          if (shine) shine.style.opacity = '0';
+          if (img) { img.style.transform = ''; img.style.boxShadow = ''; }
+        }
+
+        card.addEventListener('pointermove', handleMove);
+        card.addEventListener('pointerenter', handleEnter);
+        card.addEventListener('pointerleave', handleLeave);
+        card.addEventListener('touchstart', (ev) => { handleEnter(); handleMove(ev.touches[0]); }, {passive:true});
+        card.addEventListener('touchmove', (ev) => handleMove(ev.touches[0]), {passive:true});
+        card.addEventListener('touchend', () => { handleLeave(); }, {passive:true});
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', bind);
+    window.bindCard3DEffects = bind;
+  })();
+
+  // ---------- initialize ----------
+  document.addEventListener('DOMContentLoaded', () => {
+    createSingleBadges();
+    attachShatterHandlersToCards();
+    updateCount();
+  });
+
+  // If you dynamically add or update card classes, call:
+  // createSingleBadges(); attachShatterHandlersToCards(); bindCard3DEffects();
+</script>
+</body>
+</html>
